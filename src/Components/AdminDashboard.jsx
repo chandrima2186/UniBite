@@ -36,6 +36,11 @@ function AdminDashboard({ currentUser, token }) {
   const [orderSearchTerm, setOrderSearchTerm] = useState("");
   const [selectedOrderStatus, setSelectedOrderStatus] = useState("All");
 
+  // Sales Report
+  const [salesReport, setSalesReport] = useState(null);
+  const [salesLoading, setSalesLoading] = useState(true);
+  const [salesError, setSalesError] = useState("");
+
   // Order Details Popup
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [orderDetails, setOrderDetails] = useState(null);
@@ -48,9 +53,7 @@ function AdminDashboard({ currentUser, token }) {
       setLoading(true);
       setError("");
 
-      const headers = {
-        Authorization: `Bearer ${token}`,
-      };
+      const headers = { Authorization: `Bearer ${token}` };
 
       const [statsResponse, ordersResponse] = await Promise.all([
         fetch(`${API_URL}/dashboard`, { headers }),
@@ -77,6 +80,30 @@ function AdminDashboard({ currentUser, token }) {
     }
   };
 
+  // Load Sales Report
+  const loadSalesReport = async () => {
+    try {
+      setSalesLoading(true);
+      setSalesError("");
+
+      const response = await fetch(`${API_URL}/sales-report`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Could not load sales report.");
+      }
+
+      setSalesReport(data.report);
+    } catch (error) {
+      setSalesError(error.message || "Could not load sales report.");
+    } finally {
+      setSalesLoading(false);
+    }
+  };
+
   // Load foods
   const loadAdminFoods = async () => {
     try {
@@ -84,9 +111,7 @@ function AdminDashboard({ currentUser, token }) {
       setFoodError("");
 
       const response = await fetch(`${FOOD_API_URL}/admin`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await response.json();
@@ -106,6 +131,7 @@ function AdminDashboard({ currentUser, token }) {
   useEffect(() => {
     loadDashboard();
     loadAdminFoods();
+    loadSalesReport();
   }, [token]);
 
   // View order details
@@ -117,9 +143,7 @@ function AdminDashboard({ currentUser, token }) {
       setDetailsLoading(true);
 
       const response = await fetch(`${API_URL}/orders/${orderId}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await response.json();
@@ -139,7 +163,6 @@ function AdminDashboard({ currentUser, token }) {
     }
   };
 
-  // Close order details
   const closeOrderDetails = () => {
     setSelectedOrder(null);
     setOrderDetails(null);
@@ -165,7 +188,8 @@ function AdminDashboard({ currentUser, token }) {
       }
 
       alert("Order status updated successfully!");
-      await loadDashboard();
+
+      await Promise.all([loadDashboard(), loadSalesReport()]);
 
       if (selectedOrder === orderId) {
         await viewOrderDetails(orderId);
@@ -185,7 +209,6 @@ function AdminDashboard({ currentUser, token }) {
     }));
   };
 
-  // Reset food form
   const resetFoodForm = () => {
     setFoodForm(emptyFood);
     setEditingFoodId(null);
@@ -235,6 +258,7 @@ function AdminDashboard({ currentUser, token }) {
 
       resetFoodForm();
       await loadAdminFoods();
+      await loadDashboard();
     } catch (error) {
       setFoodError(error.message || "Food save failed.");
     } finally {
@@ -268,7 +292,8 @@ function AdminDashboard({ currentUser, token }) {
       setFoodError("");
       setFoodMessage("");
 
-      const newAvailability = Number(food.is_available) === 1 ? 0 : 1;
+      const newAvailability =
+        Number(food.is_available) === 1 ? 0 : 1;
 
       const response = await fetch(
         `${FOOD_API_URL}/admin/${food.id}/availability`,
@@ -278,7 +303,9 @@ function AdminDashboard({ currentUser, token }) {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify({ is_available: newAvailability }),
+          body: JSON.stringify({
+            is_available: newAvailability,
+          }),
         }
       );
 
@@ -295,6 +322,7 @@ function AdminDashboard({ currentUser, token }) {
       );
 
       await loadAdminFoods();
+      await loadDashboard();
     } catch (error) {
       setFoodError(error.message || "Availability update failed.");
     }
@@ -314,9 +342,7 @@ function AdminDashboard({ currentUser, token }) {
 
       const response = await fetch(`${FOOD_API_URL}/admin/${food.id}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await response.json();
@@ -327,6 +353,7 @@ function AdminDashboard({ currentUser, token }) {
 
       setFoodMessage(`${food.name} removed from the available menu.`);
       await loadAdminFoods();
+      await loadDashboard();
     } catch (error) {
       setFoodError(error.message || "Food delete failed.");
     }
@@ -399,6 +426,25 @@ function AdminDashboard({ currentUser, token }) {
       value: `৳${Number(dashboard.totalSales).toFixed(2)}`,
     },
   ];
+
+  const dailySales = salesReport?.dailySales || [];
+  const maxDailySales = Math.max(
+    ...dailySales.map((item) => Number(item.totalSales)),
+    0
+  );
+
+  const formatDate = (date) => {
+    if (!date) return "N/A";
+
+    const parsedDate = new Date(date);
+    if (Number.isNaN(parsedDate.getTime())) return String(date);
+
+    return parsedDate.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   // Reusable food table
   const renderFoodTable = (foodList, isAvailable) => {
@@ -494,12 +540,19 @@ function AdminDashboard({ currentUser, token }) {
       {/* Dashboard Heading */}
       <section className="admin-heading">
         <div>
-          <p className="admin-eyebrow">CAMPUSBITE ADMIN PANEL</p>
+          <p className="admin-eyebrow">UniBite ADMIN PANEL</p>
           <h1>Welcome, {currentUser.name}!</h1>
           <p>Manage your canteen orders and food menu.</p>
         </div>
 
-        <button onClick={loadDashboard} className="admin-refresh">
+        <button
+          onClick={() => {
+            loadDashboard();
+            loadAdminFoods();
+            loadSalesReport();
+          }}
+          className="admin-refresh"
+        >
           Refresh Data
         </button>
       </section>
@@ -512,6 +565,137 @@ function AdminDashboard({ currentUser, token }) {
             <h2>{item.value}</h2>
           </div>
         ))}
+      </section>
+
+      {/* Sales Report */}
+      <section className="admin-sales-report">
+        <div className="admin-section-heading">
+          <div>
+            <h2>Sales Report</h2>
+            <p>Overview of completed order sales.</p>
+          </div>
+
+          <button
+            type="button"
+            className="admin-refresh"
+            onClick={loadSalesReport}
+            disabled={salesLoading}
+          >
+            {salesLoading ? "Loading..." : "Refresh Sales"}
+          </button>
+        </div>
+
+        {salesLoading ? (
+          <p className="admin-sales-message">Loading sales report...</p>
+        ) : salesError ? (
+          <div className="admin-sales-error">
+            <p>{salesError}</p>
+            <button
+              type="button"
+              className="admin-refresh"
+              onClick={loadSalesReport}
+            >
+              Try Again
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="admin-sales-summary">
+              <div className="admin-sales-card">
+                <p>Total Sales</p>
+                <h3>
+                  ৳{Number(salesReport?.totalSales || 0).toFixed(2)}
+                </h3>
+                <span>From completed orders</span>
+              </div>
+
+              <div className="admin-sales-card">
+                <p>Completed Orders</p>
+                <h3>
+                  {Number(salesReport?.totalCompletedOrders || 0)}
+                </h3>
+                <span>Successfully completed orders</span>
+              </div>
+            </div>
+
+            <div className="admin-sales-chart-card">
+              <h3>Daily Sales - Last 7 Days</h3>
+              <p className="admin-sales-chart-description">
+                Sales amount from completed orders only
+              </p>
+
+              {dailySales.length === 0 ? (
+                <p className="admin-sales-message">
+                  No completed sales available yet.
+                </p>
+              ) : (
+                <div className="admin-sales-chart">
+                  {dailySales
+                    .slice()
+                    .reverse()
+                    .map((item, index) => {
+                      const amount = Number(item.totalSales);
+                      const barHeight =
+                        maxDailySales > 0
+                          ? Math.max((amount / maxDailySales) * 100, 3)
+                          : 3;
+
+                      return (
+                        <div
+                          className="admin-sales-bar-group"
+                          key={`${item.saleDate}-${index}`}
+                        >
+                          <strong>৳{amount.toFixed(0)}</strong>
+                          <div className="admin-sales-bar-area">
+                            <div
+                              className="admin-sales-bar"
+                              style={{ height: `${barHeight}%` }}
+                              title={`৳${amount.toFixed(2)}`}
+                            />
+                          </div>
+                          <span>{formatDate(item.saleDate)}</span>
+                        </div>
+                      );
+                    })}
+                </div>
+              )}
+            </div>
+
+            <div className="admin-sales-table-card">
+              <h3>Daily Sales Summary</h3>
+
+              {dailySales.length === 0 ? (
+                <p className="admin-sales-message">
+                  No daily sales records found.
+                </p>
+              ) : (
+                <div className="admin-table-wrapper">
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Completed Orders</th>
+                        <th>Total Sales</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {dailySales.map((item, index) => (
+                        <tr key={`${item.saleDate}-${index}`}>
+                          <td>{formatDate(item.saleDate)}</td>
+                          <td>{Number(item.totalOrders)}</td>
+                          <td>
+                            ৳{Number(item.totalSales).toFixed(2)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </section>
 
       {/* Food Management */}
@@ -531,7 +715,6 @@ function AdminDashboard({ currentUser, token }) {
           </button>
         </div>
 
-        {/* Food Form */}
         <form
           id="admin-food-form"
           className="admin-food-form"
@@ -651,7 +834,9 @@ function AdminDashboard({ currentUser, token }) {
           </div>
         </form>
 
-        {foodMessage && <p className="admin-food-success">{foodMessage}</p>}
+        {foodMessage && (
+          <p className="admin-food-success">{foodMessage}</p>
+        )}
         {foodError && <p className="admin-food-error">{foodError}</p>}
 
         {/* Food Search and Category Filter */}
@@ -729,7 +914,6 @@ function AdminDashboard({ currentUser, token }) {
           </div>
         </div>
 
-        {/* Order Search and Status Filter */}
         <div className="admin-order-filters">
           <div className="admin-form-group">
             <label htmlFor="order-search">Search Order</label>
@@ -922,7 +1106,9 @@ function AdminDashboard({ currentUser, token }) {
 
                     <div>
                       <span>Order Status</span>
-                      <strong className={`order-status ${orderDetails.order.status}`}>
+                      <strong
+                        className={`order-status ${orderDetails.order.status}`}
+                      >
                         {orderDetails.order.status}
                       </strong>
                     </div>

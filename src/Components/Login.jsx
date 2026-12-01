@@ -54,10 +54,10 @@ function Login({ onLogin, onShowRegister }) {
   return (
     <section className="auth-section">
       <div className="auth-card">
-        <p className="auth-eyebrow">CAMPUSBITE</p>
+        <p className="auth-eyebrow">UniBite</p>
         <h2>Welcome Back!</h2>
         <p className="auth-description">
-          Login to your CampusBite account.
+          Login to your UniBite account.
         </p>
 
         <form onSubmit={handleSubmit}>

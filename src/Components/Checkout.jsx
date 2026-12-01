@@ -176,7 +176,7 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
         <div className="checkout-card checkout-success">
           <div className="success-icon">✓</div>
 
-          <p className="checkout-eyebrow">CAMPUSBITE</p>
+          <p className="checkout-eyebrow">UniBite</p>
           <h2>Order Confirmation</h2>
 
           <p>
@@ -304,7 +304,7 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
           </div>
 
           <p className="checkout-note">
-            Your order has been saved to the CampusBite database.
+            Your order has been saved to the UniBite database.
           </p>
 
           <button
@@ -322,7 +322,7 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
   return (
     <section className="checkout-section" id="checkout">
       <div className="checkout-heading">
-        <p className="checkout-eyebrow">CAMPUSBITE</p>
+        <p className="checkout-eyebrow">UniBite</p>
         <h2>Complete Your Order</h2>
         <p>Enter your details to prepare your canteen order.</p>
       </div>

@@ -9,7 +9,7 @@ function About() {
       <h2>Less Waiting. More Living.</h2>
 
       <p className="about-description">
-        CampusBite makes campus food ordering easier by bringing
+        UniBite makes campus food ordering easier by bringing
         the canteen menu to your screen.
       </p>
 

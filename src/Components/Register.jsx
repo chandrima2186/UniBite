@@ -77,10 +77,10 @@ onShowLogin();
   return (
     <section className="auth-section">
       <div className="auth-card">
-        <p className="auth-eyebrow">CAMPUSBITE</p>
+        <p className="auth-eyebrow">UniBite</p>
         <h2>Create Account</h2>
         <p className="auth-description">
-          Join CampusBite to get started.
+          Join UniBite to get started.
         </p>
 
         <form onSubmit={handleSubmit}>

@@ -146,7 +146,7 @@ function MyOrders({ token, onBack }) {
       <div className="my-orders-container">
         <div className="my-orders-header">
           <div>
-            <span className="my-orders-subtitle">CAMPUSBITE</span>
+            <span className="my-orders-subtitle">UniBite</span>
             <h1>My Orders</h1>
             <p>View your previous orders and track their status.</p>
           </div>
