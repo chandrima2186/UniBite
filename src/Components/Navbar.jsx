@@ -1,5 +1,5 @@
 
-import "./../styles/Navbar.css";
+import "../Styles/Navbar.css";
 
 function Navbar({
   cartCount,
@@ -24,7 +24,7 @@ function Navbar({
           }
         }}
       >
-        🍴 Campus<span>Bite</span>
+        🍴 Uni<span>Bite</span>
       </a>
 
       {currentUser ? (
@@ -33,8 +33,6 @@ function Navbar({
             <nav>
               <a href="#home">Home</a>
               <a href="#menu">Food Menu</a>
-
-              {/* MY ORDERS */}
               <a
                 href="#my-orders"
                 onClick={(event) => {
@@ -44,52 +42,32 @@ function Navbar({
               >
                 My Orders
               </a>
-
               <a href="#about">About</a>
             </nav>
           )}
 
           <div className="navbar-actions">
             <span className="navbar-welcome">
-              {isAdmin
-                ? `Admin: ${currentUser.name}`
-                : `Hi, ${currentUser.name}`}
+              {isAdmin ? `Admin: ${currentUser.name}` : `Hi, ${currentUser.name}`}
             </span>
 
             {!isAdmin && (
-              <button
-                type="button"
-                className="cart-button"
-                onClick={onCartClick}
-              >
+              <button className="cart-button" onClick={onCartClick}>
                 🛒 Cart ({cartCount})
               </button>
             )}
 
-            <button
-              type="button"
-              className="auth-nav-button"
-              onClick={onLogout}
-            >
+            <button className="auth-nav-button" onClick={onLogout}>
               Logout
             </button>
           </div>
         </>
       ) : (
         <div className="navbar-actions">
-          <button
-            type="button"
-            className="auth-nav-button"
-            onClick={onLoginClick}
-          >
+          <button className="auth-nav-button login-nav-button" onClick={onLoginClick}>
             Login
           </button>
-
-          <button
-            type="button"
-            className="auth-nav-button register-nav-button"
-            onClick={onRegisterClick}
-          >
+          <button className="auth-nav-button register-nav-button" onClick={onRegisterClick}>
             Register
           </button>
         </div>

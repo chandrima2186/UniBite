@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import "../Styles/Auth.css";
 
 function Register({ onRegister, onShowLogin }) {
   const [formData, setFormData] = useState({
@@ -13,7 +14,6 @@ function Register({ onRegister, onShowLogin }) {
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -24,26 +24,19 @@ function Register({ onRegister, onShowLogin }) {
     }));
 
     setErrorMessage("");
-    setSuccessMessage("");
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);
     setErrorMessage("");
-    setSuccessMessage("");
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+      const response = await fetch("http://localhost:5000/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
       const data = await response.json();
 
@@ -53,16 +46,16 @@ function Register({ onRegister, onShowLogin }) {
         );
       }
 
-   setFormData({
-  name: "",
-  email: "",
-  password: "",
-  role: "student",
-  institution_id: "",
-  phone: "",
-});
+      setFormData({
+        name: "",
+        email: "",
+        password: "",
+        role: "student",
+        institution_id: "",
+        phone: "",
+      });
 
-onShowLogin();
+      onShowLogin();
     } catch (error) {
       setErrorMessage(
         error.message === "Failed to fetch"
@@ -76,11 +69,13 @@ onShowLogin();
 
   return (
     <section className="auth-section">
-      <div className="auth-card">
-        <p className="auth-eyebrow">UniBite</p>
+      <div className="auth-card register-card">
+        <div className="auth-icon">✨</div>
+
+        <p className="auth-eyebrow">JOIN THE UNIBITE COMMUNITY</p>
         <h2>Create Account</h2>
         <p className="auth-description">
-          Join UniBite to get started.
+          Sign up and make your campus food ordering easier!
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -173,15 +168,7 @@ onShowLogin();
           </div>
 
           {errorMessage && (
-            <p className="auth-error" role="alert">
-              {errorMessage}
-            </p>
-          )}
-
-          {successMessage && (
-            <p className="auth-success" role="status">
-              {successMessage}
-            </p>
+            <p className="auth-error" role="alert">{errorMessage}</p>
           )}
 
           <button
@@ -189,7 +176,7 @@ onShowLogin();
             type="submit"
             disabled={loading}
           >
-            {loading ? "Creating Account..." : "Register"}
+            {loading ? "Creating Account..." : "Create My Account →"}
           </button>
         </form>
 

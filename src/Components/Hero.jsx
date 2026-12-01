@@ -1,11 +1,11 @@
 
-import "./../styles/Hero.css";
+import "../Styles/Hero.css";
 
 function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-content">
-        <p className="eyebrow">WELCOME TO UniBite</p>
+        <p className="eyebrow">WELCOME TO UNIBITE</p>
 
         <h1>
           Your Campus.
@@ -17,11 +17,12 @@ function Hero() {
 
         <p className="hero-description">
           Skip the queue, order your favorite meals online, and
-          enjoy more time on campus.
+          enjoy more time on campus. Delicious food is just a few
+          clicks away!
         </p>
 
         <a href="#menu" className="primary-button">
-          Explore Menu →
+          Explore Menu <span>→</span>
         </a>
 
         <div className="hero-stats">

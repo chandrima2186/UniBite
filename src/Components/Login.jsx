@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import "../Styles/Auth.css";
 
 function Login({ onLogin, onShowRegister }) {
   const [email, setEmail] = useState("");
@@ -13,26 +14,19 @@ function Login({ onLogin, onShowRegister }) {
     setErrorMessage("");
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: email.trim(),
-            password,
-          }),
-        }
-      );
+      const response = await fetch("http://localhost:5000/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
+      });
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Login failed. Please try again."
-        );
+        throw new Error(data.message || "Login failed. Please try again.");
       }
 
       if (!data.token) {
@@ -54,10 +48,12 @@ function Login({ onLogin, onShowRegister }) {
   return (
     <section className="auth-section">
       <div className="auth-card">
-        <p className="auth-eyebrow">UniBite</p>
-        <h2>Welcome Back!</h2>
+        <div className="auth-icon">🍴</div>
+
+        <p className="auth-eyebrow">WELCOME BACK TO UNIBITE</p>
+        <h2>Good to see you!</h2>
         <p className="auth-description">
-          Login to your UniBite account.
+          Login to your account and enjoy your favorite campus meals.
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -88,9 +84,7 @@ function Login({ onLogin, onShowRegister }) {
           </div>
 
           {errorMessage && (
-            <p className="auth-error" role="alert">
-              {errorMessage}
-            </p>
+            <p className="auth-error" role="alert">{errorMessage}</p>
           )}
 
           <button
@@ -98,7 +92,7 @@ function Login({ onLogin, onShowRegister }) {
             type="submit"
             disabled={loading}
           >
-            {loading ? "Logging in..." : "Login"}
+            {loading ? "Logging in..." : "Login to Account →"}
           </button>
         </form>
 
@@ -109,7 +103,7 @@ function Login({ onLogin, onShowRegister }) {
             className="auth-link-button"
             onClick={onShowRegister}
           >
-            Register
+            Create Account
           </button>
         </p>
       </div>

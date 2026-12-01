@@ -1,43 +1,70 @@
 
 .menu-section {
-  padding: 60px 6%;
-  background: #f8f9fa;
+  padding: 85px 7%;
+  background: #fffaf5;
   min-height: 100vh;
 }
 
 .menu-heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
 }
 
 .menu-heading h2 {
-  font-size: 32px;
-  color: #222;
-  margin-bottom: 10px;
+  font-size: clamp(30px, 4vw, 44px);
+  color: #252525;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.menu-heading h2::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  background: #f07835;
+  border-radius: 10px;
+  margin: 15px auto 0;
 }
 
 .menu-heading p {
-  color: #666;
+  color: #777;
   font-size: 16px;
+  margin-top: 15px;
 }
 
 .menu-search {
-  max-width: 500px;
-  margin: 0 auto 25px;
+  max-width: 550px;
+  margin: 0 auto 30px;
+  position: relative;
 }
 
 .menu-search input {
   width: 100%;
-  padding: 13px 18px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: 16px 20px 16px 48px;
+  border: 1px solid #eee0d4;
+  border-radius: 14px;
   outline: none;
   font-size: 15px;
   box-sizing: border-box;
+  background: white;
+  box-shadow: 0 5px 20px rgba(80, 45, 20, 0.04);
+  transition: 0.3s;
+}
+
+.menu-search::before {
+  content: "⌕";
+  position: absolute;
+  left: 18px;
+  top: 7px;
+  font-size: 29px;
+  color: #e87535;
 }
 
 .menu-search input:focus {
-  border-color: #e67e22;
+  border-color: #f07835;
+  box-shadow: 0 5px 20px rgba(240, 120, 53, 0.12);
 }
 
 .menu-categories {
@@ -45,58 +72,63 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 35px;
+  margin-bottom: 42px;
 }
 
 .category-btn {
-  padding: 9px 18px;
-  border: 1px solid #e67e22;
-  border-radius: 25px;
+  padding: 11px 23px;
+  border: 1px solid #f0d9c9;
+  border-radius: 30px;
   background: white;
-  color: #e67e22;
+  color: #555;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .category-btn:hover,
 .category-btn.active {
-  background: #e67e22;
+  background: #ed7433;
+  border-color: #ed7433;
   color: white;
+  box-shadow: 0 5px 15px rgba(237, 116, 51, 0.22);
 }
 
-/* Horizontal Food Cards */
 .food-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 22px;
+  max-width: 1250px;
+  margin: auto;
 }
 
 .food-card {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
   background: white;
-  padding: 12px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+  padding: 16px;
+  border: 1px solid #f2e9e2;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(50, 30, 15, 0.05);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .food-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(50, 30, 15, 0.11);
+  border-color: #f5c8ac;
 }
 
-/* Image on Left */
 .food-image {
-  width: 105px;
-  height: 95px;
+  width: 145px;
+  height: 125px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 9px;
-  background: #f3f3f3;
+  border-radius: 14px;
+  background: #f5eee8;
 }
 
 .food-photo {
@@ -104,25 +136,45 @@
   height: 100%;
   display: block;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-/* Food Details on Right */
+.food-card:hover .food-photo {
+  transform: scale(1.07);
+}
+
+.food-no-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  font-size: 12px;
+}
+
 .food-info {
   flex: 1;
   min-width: 0;
-  padding: 3px 0;
+  padding: 5px 0;
 }
 
 .food-info h3 {
-  font-size: 17px;
-  color: #222;
-  margin: 0 0 5px;
+  font-size: 19px;
+  color: #292929;
+  margin: 0 0 8px;
+  font-weight: 700;
 }
 
 .food-category {
-  color: #888;
-  font-size: 12px;
-  margin: 0 0 12px;
+  display: inline-block;
+  color: #e87535;
+  background: #fff1e8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin: 0 0 16px;
 }
 
 .food-bottom {
@@ -130,80 +182,107 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .food-price {
-  color: #e67e22;
-  font-size: 18px;
-  font-weight: bold;
+  color: #e87535;
+  font-size: 21px;
+  font-weight: 800;
 }
 
 .add-to-cart-btn {
-  background: #e67e22;
+  background: #ed7433;
   color: white;
   border: none;
-  padding: 8px 11px;
-  border-radius: 6px;
+  padding: 11px 17px;
+  border-radius: 9px;
   cursor: pointer;
-  font-size: 12px;
-  transition: background 0.3s ease;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.3s ease;
 }
 
 .add-to-cart-btn:hover {
-  background: #ca6815;
+  background: #cf5c20;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(237, 116, 51, 0.25);
 }
 
 .no-food-message {
   grid-column: 1 / -1;
   text-align: center;
   color: #777;
-  font-size: 18px;
-  padding: 30px;
+  font-size: 17px;
+  padding: 40px;
+  background: white;
+  border-radius: 15px;
 }
 
 /* Tablet */
 @media (max-width: 900px) {
+  .menu-section {
+    padding: 65px 5%;
+  }
+
   .food-grid {
     grid-template-columns: 1fr;
   }
 }
 
 /* Mobile */
-@media (max-width: 500px) {
+@media (max-width: 550px) {
   .menu-section {
-    padding: 35px 4%;
+    padding: 45px 4%;
   }
 
   .menu-heading h2 {
-    font-size: 26px;
+    font-size: 29px;
+  }
+
+  .menu-heading p {
+    font-size: 14px;
+  }
+
+  .menu-categories {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .category-btn {
+    padding: 9px 14px;
+    font-size: 12px;
   }
 
   .food-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 13px;
   }
 
   .food-card {
     gap: 12px;
     padding: 10px;
+    border-radius: 13px;
   }
 
   .food-image {
-    width: 90px;
-    height: 85px;
+    width: 105px;
+    height: 105px;
   }
 
   .food-info h3 {
     font-size: 15px;
   }
 
+  .food-category {
+    margin-bottom: 10px;
+  }
+
   .food-price {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .add-to-cart-btn {
-    padding: 7px 9px;
+    padding: 9px 11px;
     font-size: 11px;
   }
 }
