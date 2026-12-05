@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import "./Styles/Auth.css";
 
@@ -23,6 +23,9 @@ function App() {
   const [currentPage, setCurrentPage] = useState("login");
   const [currentUser, setCurrentUser] = useState(null);
   const [currentToken, setCurrentToken] = useState(null);
+
+  // Triggers scrolling every time the Navbar Cart button is clicked.
+  const [cartScrollRequest, setCartScrollRequest] = useState(0);
 
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
@@ -100,6 +103,33 @@ function App() {
 
   const isAdmin = currentUser?.role === "admin";
 
+  // Automatically scroll to the Cart section.
+  useEffect(() => {
+    if (
+      !showCart ||
+      showCheckout ||
+      currentPage !== "home" ||
+      isAdmin
+    ) {
+      return;
+    }
+
+    const cartSection = document.getElementById("cart");
+
+    if (cartSection) {
+      cartSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [
+    showCart,
+    showCheckout,
+    cartScrollRequest,
+    currentPage,
+    isAdmin,
+  ]);
+
   return (
     <div className="app">
       <Navbar
@@ -110,7 +140,8 @@ function App() {
         onLogout={handleLogout}
         onCartClick={() => {
           setShowCheckout(false);
-          setShowCart((visible) => !visible);
+          setShowCart(true);
+          setCartScrollRequest((count) => count + 1);
         }}
         onMyOrdersClick={() => openPage("my-orders")}
       />
