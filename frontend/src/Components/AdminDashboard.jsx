@@ -134,6 +134,14 @@ function AdminDashboard({ currentUser, token }) {
     loadSalesReport();
   }, [token]);
 
+  // Scroll to dashboard sections
+  const scrollToSection = (sectionId) => {
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   // View order details
   const viewOrderDetails = async (orderId) => {
     try {
@@ -412,6 +420,7 @@ function AdminDashboard({ currentUser, token }) {
   });
 
   const stats = [
+    { title: "Total Users", value: dashboard.totalUsers },
     { title: "Total Foods", value: dashboard.totalFoods },
     { title: "Available Foods", value: dashboard.availableFoods },
     { title: "Unavailable Foods", value: dashboard.unavailableFoods },
@@ -537,6 +546,65 @@ function AdminDashboard({ currentUser, token }) {
 
   return (
     <main className="admin-dashboard">
+      <style>{`
+        html {
+          scroll-behavior: smooth;
+        }
+
+        .admin-quick-nav {
+          position: sticky;
+          top: 75px;
+          z-index: 90;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 18px;
+          margin: 15px 0 25px;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+        }
+
+        .admin-quick-nav button {
+          border: none;
+          cursor: pointer;
+          padding: 10px 17px;
+          border-radius: 8px;
+          background: #f1f5f9;
+          color: #1e293b;
+          font-size: 14px;
+          font-weight: 600;
+          transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .admin-quick-nav button:hover {
+          background: #2563eb;
+          color: #ffffff;
+        }
+
+        #admin-overview,
+        #admin-sales-report,
+        #admin-available-foods,
+        #admin-orders {
+          scroll-margin-top: 155px;
+        }
+
+        @media (max-width: 600px) {
+          .admin-quick-nav {
+            top: 65px;
+            gap: 7px;
+            padding: 10px;
+          }
+
+          .admin-quick-nav button {
+            padding: 9px 11px;
+            font-size: 12px;
+          }
+        }
+      `}</style>
+
       {/* Dashboard Heading */}
       <section className="admin-heading">
         <div>
@@ -557,8 +625,39 @@ function AdminDashboard({ currentUser, token }) {
         </button>
       </section>
 
+      {/* Admin Quick Navigation */}
+      <nav className="admin-quick-nav" aria-label="Admin dashboard navigation">
+        <button
+          type="button"
+          onClick={() => scrollToSection("admin-overview")}
+        >
+          Overview
+        </button>
+
+        <button
+          type="button"
+          onClick={() => scrollToSection("admin-sales-report")}
+        >
+          Sales Report
+        </button>
+
+        <button
+          type="button"
+          onClick={() => scrollToSection("admin-available-foods")}
+        >
+          Available Foods
+        </button>
+
+        <button
+          type="button"
+          onClick={() => scrollToSection("admin-orders")}
+        >
+          Order Management
+        </button>
+      </nav>
+
       {/* Dashboard Statistics */}
-      <section className="admin-stats">
+      <section className="admin-stats" id="admin-overview">
         {stats.map((item) => (
           <div className="admin-stat-card" key={item.title}>
             <p>{item.title}</p>
@@ -568,7 +667,7 @@ function AdminDashboard({ currentUser, token }) {
       </section>
 
       {/* Sales Report */}
-      <section className="admin-sales-report">
+      <section className="admin-sales-report" id="admin-sales-report">
         <div className="admin-section-heading">
           <div>
             <h2>Sales Report</h2>
@@ -884,7 +983,10 @@ function AdminDashboard({ currentUser, token }) {
           Showing {filteredFoods.length} of {foods.length} foods
         </p>
 
-        <div className="admin-food-list-heading">
+        <div
+          className="admin-food-list-heading"
+          id="admin-available-foods"
+        >
           <h3>Available Foods ({availableFoods.length})</h3>
         </div>
 
@@ -906,7 +1008,7 @@ function AdminDashboard({ currentUser, token }) {
       </section>
 
       {/* Order Management */}
-      <section className="admin-orders">
+      <section className="admin-orders" id="admin-orders">
         <div className="admin-section-heading">
           <div>
             <h2>Order Management</h2>

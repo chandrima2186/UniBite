@@ -27,9 +27,17 @@ async function getDashboardStats(req, res) {
       FROM orders
     `);
 
+    // Count only students and teachers (exclude admins)
+    const [userStats] = await db.promise().query(`
+      SELECT COUNT(*) AS totalUsers
+      FROM users
+      WHERE role IN ('student', 'teacher')
+    `);
+
     res.json({
       success: true,
       dashboard: {
+        totalUsers: Number(userStats[0].totalUsers),
         totalFoods: Number(foodStats[0].totalFoods),
         availableFoods: Number(foodStats[0].availableFoods),
         unavailableFoods: Number(foodStats[0].unavailableFoods),
