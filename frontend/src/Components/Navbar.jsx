@@ -9,6 +9,7 @@ function Navbar({
   onRegisterClick,
   onLogout,
   onMyOrdersClick,
+  onAdminDashboardClick,
 }) {
   const isAdmin = currentUser?.role === "admin";
 
@@ -24,7 +25,7 @@ function Navbar({
           }
         }}
       >
-        🍴 Uni<span>Bite</span>
+        🍔 Uni<span>Bite</span>
       </a>
 
       {currentUser ? (
@@ -46,9 +47,25 @@ function Navbar({
             </nav>
           )}
 
+          {isAdmin && (
+            <nav>
+              <a
+                href="#admin-dashboard"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onAdminDashboardClick();
+                }}
+              >
+                Admin Dashboard
+              </a>
+            </nav>
+          )}
+
           <div className="navbar-actions">
             <span className="navbar-welcome">
-              {isAdmin ? `Admin: ${currentUser.name}` : `Hi, ${currentUser.name}`}
+              {isAdmin
+                ? `Admin: ${currentUser.name}`
+                : `Hi, ${currentUser.name}`}
             </span>
 
             {!isAdmin && (
@@ -64,10 +81,17 @@ function Navbar({
         </>
       ) : (
         <div className="navbar-actions">
-          <button className="auth-nav-button login-nav-button" onClick={onLoginClick}>
+          <button
+            className="auth-nav-button login-nav-button"
+            onClick={onLoginClick}
+          >
             Login
           </button>
-          <button className="auth-nav-button register-nav-button" onClick={onRegisterClick}>
+
+          <button
+            className="auth-nav-button register-nav-button"
+            onClick={onRegisterClick}
+          >
             Register
           </button>
         </div>

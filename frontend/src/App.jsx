@@ -144,6 +144,7 @@ function App() {
           setCartScrollRequest((count) => count + 1);
         }}
         onMyOrdersClick={() => openPage("my-orders")}
+        onAdminDashboardClick={() => openPage("home")}
       />
 
       {!currentUser ? (
