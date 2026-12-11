@@ -1052,3 +1052,159 @@
     transition: none;
   }
 }
+
+/* =================================
+   PREMIUM OVERVIEW STATISTICS CARDS
+================================= */
+
+.admin-stat-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  padding: 25px;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+  transition: all 0.3s ease;
+  isolation: isolate;
+}
+
+.admin-stat-card::before {
+  content: "";
+  position: absolute;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  right: -35px;
+  top: -35px;
+  background: var(--card-glow);
+  opacity: 0.14;
+  z-index: -1;
+}
+
+.admin-stat-card::after {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  font-size: 30px;
+  opacity: 0.85;
+}
+
+.admin-stat-card:nth-child(1) {
+  --card-color: #6366f1;
+  --card-glow: #6366f1;
+  background: linear-gradient(135deg, #eef2ff, #ffffff);
+}
+.admin-stat-card:nth-child(1)::after { content: "👥"; }
+
+.admin-stat-card:nth-child(2) {
+  --card-color: #0ea5e9;
+  --card-glow: #0ea5e9;
+  background: linear-gradient(135deg, #e0f2fe, #ffffff);
+}
+.admin-stat-card:nth-child(2)::after { content: "🍔"; }
+
+.admin-stat-card:nth-child(3) {
+  --card-color: #10b981;
+  --card-glow: #10b981;
+  background: linear-gradient(135deg, #d1fae5, #ffffff);
+}
+.admin-stat-card:nth-child(3)::after { content: "✅"; }
+
+.admin-stat-card:nth-child(4) {
+  --card-color: #f59e0b;
+  --card-glow: #f59e0b;
+  background: linear-gradient(135deg, #fef3c7, #ffffff);
+}
+.admin-stat-card:nth-child(4)::after { content: "⏸️"; }
+
+.admin-stat-card:nth-child(5) {
+  --card-color: #8b5cf6;
+  --card-glow: #8b5cf6;
+  background: linear-gradient(135deg, #ede9fe, #ffffff);
+}
+.admin-stat-card:nth-child(5)::after { content: "🛒"; }
+
+.admin-stat-card:nth-child(6) {
+  --card-color: #ef4444;
+  --card-glow: #ef4444;
+  background: linear-gradient(135deg, #fee2e2, #ffffff);
+}
+.admin-stat-card:nth-child(6)::after { content: "⏳"; }
+
+.admin-stat-card:nth-child(7) {
+  --card-color: #f97316;
+  --card-glow: #f97316;
+  background: linear-gradient(135deg, #ffedd5, #ffffff);
+}
+.admin-stat-card:nth-child(7)::after { content: "👨‍🍳"; }
+
+.admin-stat-card:nth-child(8) {
+  --card-color: #06b6d4;
+  --card-glow: #06b6d4;
+  background: linear-gradient(135deg, #cffafe, #ffffff);
+}
+.admin-stat-card:nth-child(8)::after { content: "📦"; }
+
+.admin-stat-card:nth-child(9) {
+  --card-color: #16a34a;
+  --card-glow: #16a34a;
+  background: linear-gradient(135deg, #dcfce7, #ffffff);
+}
+.admin-stat-card:nth-child(9)::after { content: "🎉"; }
+
+.admin-stat-card:nth-child(10) {
+  --card-color: #64748b;
+  --card-glow: #64748b;
+  background: linear-gradient(135deg, #e2e8f0, #ffffff);
+}
+.admin-stat-card:nth-child(10)::after { content: "❌"; }
+
+.admin-stat-card:nth-child(11) {
+  --card-color: #ca8a04;
+  --card-glow: #ca8a04;
+  background: linear-gradient(135deg, #fef9c3, #ffffff);
+}
+.admin-stat-card:nth-child(11)::after { content: "💰"; }
+
+.admin-stat-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+.admin-stat-card h2 {
+  color: var(--card-color, #334155);
+  font-size: 30px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.admin-stat-card h3 {
+  font-weight: 700;
+  color: #475569;
+}
+
+@media (max-width: 600px) {
+  .admin-stat-card {
+    padding: 20px;
+  }
+
+  .admin-stat-card h2 {
+    font-size: 25px;
+  }
+
+  .admin-stat-card::after {
+    font-size: 25px;
+    right: 15px;
+    top: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-stat-card {
+    transition: none;
+  }
+  .admin-stat-card:hover {
+    transform: none;
+  }
+}
