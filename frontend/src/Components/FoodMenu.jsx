@@ -17,7 +17,6 @@ function FoodMenu({ onAddToCart }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Load foods from MySQL database through backend API
   useEffect(() => {
     const fetchFoods = async () => {
       try {
@@ -46,7 +45,6 @@ function FoodMenu({ onAddToCart }) {
     fetchFoods();
   }, []);
 
-  // Search and category filtering
   const filteredFoods = foods.filter((food) => {
     const matchesSearch = food.name
       .toLowerCase()
@@ -62,8 +60,11 @@ function FoodMenu({ onAddToCart }) {
   return (
     <section className="menu-section" id="menu">
       <div className="menu-heading">
+        <span className="menu-subtitle">FRESH & DELICIOUS</span>
         <h2>Our Food Menu</h2>
-        <p>Choose your favorite food at an affordable price!</p>
+        <p>
+          Choose your favorite food at an affordable price!
+        </p>
       </div>
 
       <div className="menu-search">
@@ -72,6 +73,7 @@ function FoodMenu({ onAddToCart }) {
           placeholder="Search your favorite food..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
+          aria-label="Search food"
         />
       </div>
 
@@ -85,6 +87,7 @@ function FoodMenu({ onAddToCart }) {
                 : "category-btn"
             }
             onClick={() => setSelectedCategory(category)}
+            aria-pressed={selectedCategory === category}
           >
             {category}
           </button>
@@ -93,9 +96,13 @@ function FoodMenu({ onAddToCart }) {
 
       <div className="food-grid">
         {loading ? (
-          <p className="no-food-message">Loading food menu...</p>
+          <p className="no-food-message">
+            Loading food menu...
+          </p>
         ) : error ? (
-          <p className="no-food-message">{error}</p>
+          <p className="no-food-message">
+            {error}
+          </p>
         ) : filteredFoods.length > 0 ? (
           filteredFoods.map((food) => (
             <div className="food-card" key={food.id}>
@@ -119,7 +126,10 @@ function FoodMenu({ onAddToCart }) {
 
               <div className="food-info">
                 <h3>{food.name}</h3>
-                <p className="food-category">{food.category}</p>
+
+                <p className="food-category">
+                  {food.category}
+                </p>
 
                 <div className="food-bottom">
                   <span className="food-price">
@@ -129,15 +139,18 @@ function FoodMenu({ onAddToCart }) {
                   <button
                     className="add-to-cart-btn"
                     onClick={() => onAddToCart(food)}
+                    title={`Add ${food.name} to cart`}
                   >
-                    Add to Cart
+                    <span>+</span> Add to Cart
                   </button>
                 </div>
               </div>
             </div>
           ))
         ) : (
-          <p className="no-food-message">No food found!</p>
+          <p className="no-food-message">
+            No food found!
+          </p>
         )}
       </div>
     </section>

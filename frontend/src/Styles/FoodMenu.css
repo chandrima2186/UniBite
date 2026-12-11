@@ -1,13 +1,22 @@
 
 .menu-section {
   padding: 85px 7%;
-  background: #fffaf5;
+  background: linear-gradient(180deg, #fffaf5 0%, #fff 100%);
   min-height: 100vh;
 }
 
 .menu-heading {
   text-align: center;
   margin-bottom: 35px;
+}
+
+.menu-subtitle {
+  display: inline-block;
+  color: #ed7433;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
 }
 
 .menu-heading h2 {
@@ -34,6 +43,7 @@
   margin-top: 15px;
 }
 
+/* Search Bar */
 .menu-search {
   max-width: 550px;
   margin: 0 auto 30px;
@@ -50,7 +60,7 @@
   box-sizing: border-box;
   background: white;
   box-shadow: 0 5px 20px rgba(80, 45, 20, 0.04);
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
 .menu-search::before {
@@ -64,9 +74,10 @@
 
 .menu-search input:focus {
   border-color: #f07835;
-  box-shadow: 0 5px 20px rgba(240, 120, 53, 0.12);
+  box-shadow: 0 6px 22px rgba(240, 120, 53, 0.15);
 }
 
+/* Category Buttons */
 .menu-categories {
   display: flex;
   justify-content: center;
@@ -93,16 +104,25 @@
   border-color: #ed7433;
   color: white;
   box-shadow: 0 5px 15px rgba(237, 116, 51, 0.22);
+  transform: translateY(-2px);
 }
 
+.category-btn:focus-visible,
+.add-to-cart-btn:focus-visible {
+  outline: 3px solid rgba(237, 116, 51, 0.35);
+  outline-offset: 3px;
+}
+
+/* Food Grid */
 .food-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
   max-width: 1250px;
   margin: auto;
 }
 
+/* Food Card */
 .food-card {
   display: flex;
   flex-direction: row;
@@ -111,23 +131,26 @@
   background: white;
   padding: 16px;
   border: 1px solid #f2e9e2;
-  border-radius: 18px;
-  box-shadow: 0 6px 22px rgba(50, 30, 15, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 20px;
+  box-shadow: 0 6px 22px rgba(50, 30, 15, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  overflow: hidden;
 }
 
 .food-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(50, 30, 15, 0.11);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(50, 30, 15, 0.12);
   border-color: #f5c8ac;
 }
 
+/* Food Image */
 .food-image {
   width: 145px;
   height: 125px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 15px;
   background: #f5eee8;
 }
 
@@ -136,11 +159,11 @@
   height: 100%;
   display: block;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease;
 }
 
 .food-card:hover .food-photo {
-  transform: scale(1.07);
+  transform: scale(1.09);
 }
 
 .food-no-image {
@@ -153,6 +176,7 @@
   font-size: 12px;
 }
 
+/* Food Information */
 .food-info {
   flex: 1;
   min-width: 0;
@@ -164,6 +188,11 @@
   color: #292929;
   margin: 0 0 8px;
   font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.food-card:hover .food-info h3 {
+  color: #e87535;
 }
 
 .food-category {
@@ -191,24 +220,38 @@
   font-weight: 800;
 }
 
+/* Add to Cart Button */
 .add-to-cart-btn {
   background: #ed7433;
   color: white;
   border: none;
   padding: 11px 17px;
-  border-radius: 9px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 700;
   transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-to-cart-btn span {
+  font-size: 17px;
+  line-height: 1;
 }
 
 .add-to-cart-btn:hover {
   background: #cf5c20;
   transform: translateY(-2px);
-  box-shadow: 0 5px 12px rgba(237, 116, 51, 0.25);
+  box-shadow: 0 6px 15px rgba(237, 116, 51, 0.28);
 }
 
+.add-to-cart-btn:active {
+  transform: scale(0.96);
+}
+
+/* Empty, Loading and Error Message */
 .no-food-message {
   grid-column: 1 / -1;
   text-align: center;
@@ -217,6 +260,7 @@
   padding: 40px;
   background: white;
   border-radius: 15px;
+  border: 1px solid #f2e9e2;
 }
 
 /* Tablet */
@@ -227,6 +271,7 @@
 
   .food-grid {
     grid-template-columns: 1fr;
+    max-width: 650px;
   }
 }
 
@@ -255,18 +300,19 @@
   }
 
   .food-grid {
-    gap: 13px;
+    gap: 14px;
   }
 
   .food-card {
     gap: 12px;
     padding: 10px;
-    border-radius: 13px;
+    border-radius: 15px;
   }
 
   .food-image {
     width: 105px;
     height: 105px;
+    border-radius: 12px;
   }
 
   .food-info h3 {
@@ -284,5 +330,16 @@
   .add-to-cart-btn {
     padding: 9px 11px;
     font-size: 11px;
+  }
+}
+
+/* Reduce animation for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .food-card,
+  .food-photo,
+  .category-btn,
+  .add-to-cart-btn,
+  .menu-search input {
+    transition: none;
   }
 }
