@@ -1,7 +1,8 @@
-
+﻿
 import { useState, useEffect } from "react";
 import "./App.css";
 import "./Styles/Auth.css";
+import "./StudentTheme.css";
 
 import Navbar from "./Components/Navbar";
 import Hero from "./Components/Hero";
@@ -23,6 +24,10 @@ function App() {
   const [currentPage, setCurrentPage] = useState("login");
   const [currentUser, setCurrentUser] = useState(null);
   const [currentToken, setCurrentToken] = useState(null);
+  const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem("unibite-student-theme") === "dark");
+  useEffect(() => {
+    localStorage.setItem("unibite-student-theme", isDarkMode ? "dark" : "light");
+  }, [isDarkMode]);
 
   // Triggers scrolling every time the Navbar Cart button is clicked.
   const [cartScrollRequest, setCartScrollRequest] = useState(0);
@@ -131,10 +136,12 @@ function App() {
   ]);
 
   return (
-    <div className="app">
+    <div className={`app ${currentUser && currentUser.role !== "admin" && isDarkMode ? "student-dark" : ""}`}>
       <Navbar
         cartCount={cartCount}
         currentUser={currentUser}
+        isDarkMode={isDarkMode}
+        onThemeToggle={() => setIsDarkMode((previous) => !previous)}
         onLoginClick={() => openPage("login")}
         onRegisterClick={() => openPage("register")}
         onLogout={handleLogout}
@@ -159,6 +166,8 @@ function App() {
       ) : isAdmin ? (
         <AdminDashboard
           currentUser={currentUser}
+        isDarkMode={isDarkMode}
+        onThemeToggle={() => setIsDarkMode((previous) => !previous)}
           token={currentToken}
         />
       ) : (
@@ -210,3 +219,5 @@ function App() {
 }
 
 export default App;
+
+

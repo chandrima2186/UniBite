@@ -1,5 +1,4 @@
-
-import "../Styles/Navbar.css";
+﻿import "../Styles/Navbar.css";
 
 function Navbar({
   cartCount,
@@ -10,6 +9,8 @@ function Navbar({
   onLogout,
   onMyOrdersClick,
   onAdminDashboardClick,
+  isDarkMode,
+  onThemeToggle,
 }) {
   const isAdmin = currentUser?.role === "admin";
 
@@ -69,9 +70,21 @@ function Navbar({
             </span>
 
             {!isAdmin && (
-              <button className="cart-button" onClick={onCartClick}>
-                🛒 Cart ({cartCount})
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="theme-toggle-button"
+                  onClick={onThemeToggle}
+                  title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                  aria-label={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                >
+                  {isDarkMode ? "☀️ Light" : "🌙 Dark"}
+                </button>
+
+                <button className="cart-button" onClick={onCartClick}>
+                  🛒 Cart ({cartCount})
+                </button>
+              </>
             )}
 
             <button className="auth-nav-button" onClick={onLogout}>

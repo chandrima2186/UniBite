@@ -1,0 +1,753 @@
+﻿/* =========================================
+   UNIBITE STUDENT THEME
+========================================= */
+
+/* ---------- LIGHT MODE: CHECKOUT ---------- */
+.app:not(.student-dark) .checkout-section {
+  color: #1f2937;
+}
+
+.app:not(.student-dark) .checkout-eyebrow {
+  color: #0284c7;
+}
+
+.app:not(.student-dark) .checkout-heading > p:last-child,
+.app:not(.student-dark) .checkout-card-heading > div p,
+.app:not(.student-dark) .checkout-field small,
+.app:not(.student-dark) .checkout-empty,
+.app:not(.student-dark) .checkout-note,
+.app:not(.student-dark) .checkout-food-details small,
+.app:not(.student-dark) .checkout-summary-tip,
+.app:not(.student-dark) .success-message,
+.app:not(.student-dark) .confirmation-details p,
+.app:not(.student-dark) .tracking-heading p,
+.app:not(.student-dark) .tracking-label,
+.app:not(.student-dark) .tracking-hint {
+  color: #64748b;
+}
+
+.app:not(.student-dark) .checkout-card {
+  color: #1f2937;
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+.app:not(.student-dark) .checkout-card:hover {
+  border-color: #cbd5e1;
+}
+
+.app:not(.student-dark) .checkout-field label,
+.app:not(.student-dark) .checkout-card h3,
+.app:not(.student-dark) .checkout-food-details strong {
+  color: #1f2937;
+}
+
+.app:not(.student-dark) .checkout-field input,
+.app:not(.student-dark) .checkout-field select {
+  color: #1f2937;
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.app:not(.student-dark) .checkout-field input:focus,
+.app:not(.student-dark) .checkout-field select:focus {
+  background: #ffffff;
+}
+
+.app:not(.student-dark) .checkout-field select option {
+  color: #1f2937;
+  background: #ffffff;
+}
+
+.app:not(.student-dark) .checkout-section-divider,
+.app:not(.student-dark) .checkout-summary-divider {
+  background: #e2e8f0;
+}
+
+.app:not(.student-dark) .checkout-heading-icon {
+  color: #0284c7;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.app:not(.student-dark) .checkout-order-item {
+  border-color: #e2e8f0;
+}
+
+.app:not(.student-dark) .checkout-food-emoji,
+.app:not(.student-dark) .confirmation-details,
+.app:not(.student-dark) .tracking-status {
+  background: #f8fafc;
+}
+
+.app:not(.student-dark) .checkout-item-price,
+.app:not(.student-dark) .checkout-price-row {
+  color: #475569;
+}
+
+.app:not(.student-dark) .checkout-grand-total {
+  color: #1f2937;
+  border-color: #e2e8f0;
+}
+
+.app:not(.student-dark) .checkout-grand-total strong,
+.app:not(.student-dark) .confirmation-total strong {
+  color: #0284c7 !important;
+}
+
+.app:not(.student-dark) .checkout-summary-tip {
+  background: #f0f9ff;
+}
+
+.app:not(.student-dark) .checkout-summary-tip span,
+.app:not(.student-dark) .confirmation-details h3 {
+  color: #0284c7;
+}
+
+.app:not(.student-dark) .checkout-back-button {
+  color: #7c3aed;
+}
+
+.app:not(.student-dark) .checkout-back-button:hover {
+  color: #6d28d9;
+}
+
+.app:not(.student-dark) .confirmation-details {
+  border-color: #e2e8f0;
+}
+
+.app:not(.student-dark) .confirmation-details p strong {
+  color: #1f2937;
+}
+
+.app:not(.student-dark) .confirmation-total {
+  border-color: #e2e8f0;
+}
+
+.app:not(.student-dark) .tracking-card {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.app:not(.student-dark) .tracking-heading h3 {
+  color: #1f2937;
+}
+
+.app:not(.student-dark) .tracking-icon {
+  color: #0284c7;
+  background: #e0f2fe;
+}
+
+.app:not(.student-dark) .tracking-status {
+  background: #ffffff;
+}
+
+/* ---------- DARK MODE: GLOBAL ---------- */
+.app.student-dark {
+  min-height: 100vh;
+  background: #0b1120;
+  color: #e5e7eb;
+}
+
+.app.student-dark main {
+  background: #0b1120;
+}
+
+.app.student-dark .section-heading h2,
+.app.student-dark h2,
+.app.student-dark h3 {
+  color: #f1f5f9;
+}
+
+.app.student-dark p {
+  color: #aab7ca;
+}
+
+/* ---------- NAVBAR ---------- */
+.app.student-dark .navbar {
+  background: rgba(15, 23, 42, 0.97);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+}
+
+.app.student-dark .navbar .logo {
+  color: #f8fafc;
+}
+
+.app.student-dark .navbar nav a,
+.app.student-dark .navbar-welcome {
+  color: #cbd5e1;
+}
+
+.app.student-dark .theme-toggle-button {
+  color: #fef3c7;
+  background: #334155;
+  border-color: #475569;
+}
+
+.app.student-dark .theme-toggle-button:hover {
+  background: #475569;
+}
+
+/* ---------- HERO ---------- */
+.app.student-dark .hero {
+  background: linear-gradient(135deg, #111c32, #172554);
+}
+
+.app.student-dark .hero h1,
+.app.student-dark .hero h2,
+.app.student-dark .hero h3,
+.app.student-dark .hero strong {
+  color: #f8fafc;
+}
+
+.app.student-dark .hero p,
+.app.student-dark .hero-greeting {
+  color: #cbd5e1;
+}
+
+.app.student-dark .food-circle {
+  background: #26364f;
+}
+
+.app.student-dark .floating-food,
+.app.student-dark .delivery-card {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+.app.student-dark .delivery-card p {
+  color: #cbd5e1;
+}
+
+/* ---------- FOOD MENU ---------- */
+.app.student-dark .menu-section {
+  background: #0b1120;
+}
+
+.app.student-dark .menu-heading h2,
+.app.student-dark .menu-heading p {
+  color: #f1f5f9;
+}
+
+.app.student-dark .menu-search input {
+  color: #f8fafc;
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.app.student-dark .menu-search input::placeholder {
+  color: #94a3b8;
+}
+
+.app.student-dark .category-btn {
+  color: #cbd5e1;
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.app.student-dark .category-btn:hover,
+.app.student-dark .category-btn.active {
+  color: #ffffff;
+  background: #ea580c;
+  border-color: #ea580c;
+}
+
+.app.student-dark .food-card {
+  background: #172033;
+  border-color: #29364c;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.app.student-dark .food-card:hover {
+  border-color: #475569;
+}
+
+.app.student-dark .food-info h3 {
+  color: #f8fafc;
+}
+
+.app.student-dark .food-category,
+.app.student-dark .no-food-message {
+  color: #aab7ca;
+}
+
+.app.student-dark .food-price {
+  color: #fb923c;
+}
+
+/* ---------- CART ---------- */
+.app.student-dark .cart-section {
+  color: #f1f5f9;
+  background: #111c32;
+  border-color: #334155;
+}
+
+.app.student-dark .cart-heading h2,
+.app.student-dark .cart-item-details h3 {
+  color: #f8fafc;
+}
+
+.app.student-dark .cart-item {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.app.student-dark .cart-item-details p {
+  color: #aab7ca;
+}
+
+.app.student-dark .cart-item-details strong,
+.app.student-dark .cart-summary,
+.app.student-dark .quantity-controls span {
+  color: #e2e8f0;
+}
+
+.app.student-dark .empty-cart {
+  color: #cbd5e1;
+}
+
+/* ---------- CHECKOUT DARK MODE ---------- */
+.app.student-dark .checkout-section {
+  color: #f8fafc;
+}
+
+.app.student-dark .checkout-card {
+  color: #f8fafc;
+  background: linear-gradient(145deg, #151d32, #11182b);
+  border-color: #292044;
+}
+
+.app.student-dark .checkout-card h3,
+.app.student-dark .checkout-field label,
+.app.student-dark .checkout-food-details strong,
+.app.student-dark .checkout-grand-total,
+.app.student-dark .checkout-heading h2,
+.app.student-dark .checkout-success h2 {
+  color: #f8fafc;
+}
+
+.app.student-dark .checkout-field input,
+.app.student-dark .checkout-field select,
+.app.student-dark .confirmation-details,
+.app.student-dark .tracking-status {
+  color: #f8fafc;
+  background: #0b1020;
+  border-color: #374151;
+}
+
+.app.student-dark .checkout-field select option {
+  color: #f8fafc;
+  background: #11182b;
+}
+
+/* ---------- MY ORDERS ---------- */
+.app.student-dark .my-orders-page {
+  color: #f1f5f9;
+  background: #0b1120;
+}
+
+.app.student-dark .my-orders-page h1,
+.app.student-dark .my-orders-page h2,
+.app.student-dark .my-orders-page h3 {
+  color: #f8fafc;
+}
+
+.app.student-dark .my-orders-page p,
+.app.student-dark .my-orders-page span {
+  color: #cbd5e1;
+}
+
+.app.student-dark .my-order-card,
+.app.student-dark .my-order-modal {
+  color: #e2e8f0;
+  background: #172033;
+  border-color: #334155;
+}
+
+.app.student-dark .my-order-card strong,
+.app.student-dark .my-order-food-name,
+.app.student-dark .my-order-total {
+  color: #f8fafc;
+}
+
+.app.student-dark .my-order-modal-overlay {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/* ---------- ABOUT ---------- */
+.app.student-dark .about-section {
+  color: #e2e8f0;
+  background: #111c32;
+}
+
+.app.student-dark .about-section h2,
+.app.student-dark .about-section h3 {
+  color: #f8fafc;
+}
+
+.app.student-dark .about-section p {
+  color: #cbd5e1;
+}
+
+/* ---------- FOOTER ---------- */
+.app.student-dark footer {
+  color: #cbd5e1;
+  background: #070d19;
+}
+
+.app.student-dark footer h2,
+.app.student-dark footer h3,
+.app.student-dark footer strong {
+  color: #f8fafc;
+}
+
+/* =========================================
+   DARK MODE TEXT VISIBILITY FIX
+========================================= */
+
+/* HERO SECTION */
+.app.student-dark .hero .eyebrow,
+.app.student-dark .hero .hero-greeting,
+.app.student-dark .hero .hero-description,
+.app.student-dark .hero .hero-stats span,
+.app.student-dark .hero .hero-stats strong {
+  color: #f1f5f9 !important;
+}
+
+/* ABOUT FEATURES */
+.app.student-dark .about-feature,
+.app.student-dark .about-feature h3,
+.app.student-dark .about-feature p,
+.app.student-dark .about-feature strong,
+.app.student-dark .about-eyebrow,
+.app.student-dark .about-description {
+  color: #f1f5f9 !important;
+}
+
+/* FOOD MENU */
+.app.student-dark .menu-subtitle,
+.app.student-dark .menu-heading h2,
+.app.student-dark .menu-heading p {
+  color: #f1f5f9 !important;
+}
+
+.app.student-dark .menu-categories .category-btn {
+  color: #f1f5f9 !important;
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+.app.student-dark .menu-categories .category-btn.active,
+.app.student-dark .menu-categories .category-btn:hover {
+  color: #ffffff !important;
+  background: #ea580c !important;
+  border-color: #ea580c !important;
+}
+
+.app.student-dark .food-category,
+.app.student-dark .no-food-message {
+  color: #cbd5e1 !important;
+}
+
+/* CART */
+.app.student-dark .cart-section .eyebrow,
+.app.student-dark .cart-heading h2,
+.app.student-dark .cart-close,
+.app.student-dark .empty-cart,
+.app.student-dark .empty-cart p,
+.app.student-dark .cart-total {
+  color: #f1f5f9 !important;
+}
+
+.app.student-dark .cart-close {
+  background: #334155 !important;
+  border-color: #475569 !important;
+}
+
+/* CHECKOUT */
+.app.student-dark .checkout-heading p,
+.app.student-dark .checkout-heading h2,
+.app.student-dark .checkout-card-heading p,
+.app.student-dark .checkout-empty,
+.app.student-dark .checkout-note,
+.app.student-dark .checkout-field small {
+  color: #e2e8f0 !important;
+}
+
+/* DELIVERY CARD */
+.app.student-dark .delivery-card strong,
+.app.student-dark .delivery-card p {
+  color: #f1f5f9 !important;
+}
+
+
+/* =========================================
+   FINAL DARK MODE TEXT VISIBILITY FIX
+========================================= */
+
+/* HERO */
+.app.student-dark .hero h1,
+.app.student-dark .hero h2,
+.app.student-dark .hero h3,
+.app.student-dark .hero p,
+.app.student-dark .hero span,
+.app.student-dark .hero strong {
+  color: #f8fafc !important;
+}
+
+.app.student-dark .hero .primary-button,
+.app.student-dark .hero .primary-button span {
+  color: #ffffff !important;
+}
+
+/* ABOUT */
+.app.student-dark .about-section h2,
+.app.student-dark .about-section h3,
+.app.student-dark .about-section p,
+.app.student-dark .about-section span {
+  color: #f1f5f9 !important;
+}
+
+/* FOOD MENU */
+.app.student-dark .menu-section h2,
+.app.student-dark .menu-section h3,
+.app.student-dark .menu-section p,
+.app.student-dark .menu-section span,
+.app.student-dark .menu-section .menu-subtitle {
+  color: #f1f5f9 !important;
+}
+
+.app.student-dark .menu-categories .category-btn {
+  color: #f1f5f9 !important;
+  background: #263449 !important;
+  border: 1px solid #475569 !important;
+}
+
+.app.student-dark .menu-categories .category-btn.active,
+.app.student-dark .menu-categories .category-btn:hover {
+  color: #ffffff !important;
+  background: #ea580c !important;
+  border-color: #ea580c !important;
+}
+
+.app.student-dark .menu-search input {
+  color: #ffffff !important;
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+.app.student-dark .menu-search input::placeholder {
+  color: #cbd5e1 !important;
+}
+
+.app.student-dark .food-info h3,
+.app.student-dark .food-info p,
+.app.student-dark .food-category {
+  color: #e2e8f0 !important;
+}
+
+.app.student-dark .food-info .food-price {
+  color: #fb923c !important;
+}
+
+/* CART */
+.app.student-dark .cart-section h2,
+.app.student-dark .cart-section h3,
+.app.student-dark .cart-section p,
+.app.student-dark .cart-section span,
+.app.student-dark .cart-section strong {
+  color: #f1f5f9 !important;
+}
+
+.app.student-dark .cart-section .cart-close {
+  color: #ffffff !important;
+  background: #334155 !important;
+}
+
+
+/* ABOUT DARK MODE FINAL FIX */
+.app.student-dark .about-section {
+  background: #111c32 !important;
+}
+
+.app.student-dark .about-section .about-feature {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+.app.student-dark .about-section .about-feature h3,
+.app.student-dark .about-section .about-feature p,
+.app.student-dark .about-section .about-description,
+.app.student-dark .about-section .about-eyebrow {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* FOOD MENU DARK MODE FINAL FIX */
+.app.student-dark .menu-section {
+  background: #0b1120 !important;
+}
+
+.app.student-dark .menu-section h2,
+.app.student-dark .menu-section h3,
+.app.student-dark .menu-section p,
+.app.student-dark .menu-section span,
+.app.student-dark .menu-section .food-category,
+.app.student-dark .menu-section .food-price {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.app.student-dark .menu-section .food-card {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+.app.student-dark .menu-section .food-info h3,
+.app.student-dark .menu-section .food-info p,
+.app.student-dark .menu-section .food-category {
+  color: #f8fafc !important;
+}
+
+.app.student-dark .menu-section .food-price {
+  color: #fb923c !important;
+}
+
+/* FOOD CARD TEXT FIX */
+.app.student-dark .food-card .food-info .food-category,
+.app.student-dark .food-card .food-info p,
+.app.student-dark .food-card .food-info .food-price,
+.app.student-dark .food-card .food-info strong {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+.app.student-dark .food-card .food-info .food-price {
+  color: #fb923c !important;
+}
+
+/* FINAL FOOD CATEGORY AND PRICE FIX */
+.app.student-dark .food-grid .food-card .food-info .food-category {
+  display: inline-block !important;
+  color: #fed7aa !important;
+  background: #7c2d12 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.app.student-dark .food-grid .food-card .food-info .food-bottom .food-price {
+  display: inline-block !important;
+  color: #fb923c !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* HERO EYEBROW TEXT FIX */
+.app.student-dark .hero .eyebrow,
+.app.student-dark .hero .hero-content .eyebrow {
+  color: #fed7aa !important;
+  background: #7c2d12 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* DARK MODE: CART AND SECTION LABEL FIX */
+.app.student-dark .cart-section .eyebrow,
+.app.student-dark .cart-section .cart-heading p,
+.app.student-dark .cart-section .empty-cart,
+.app.student-dark .cart-section .empty-cart h3,
+.app.student-dark .cart-section .empty-cart p,
+.app.student-dark .about-section .about-eyebrow,
+.app.student-dark .hero .eyebrow {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.app.student-dark .cart-section .empty-cart {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+.app.student-dark .cart-section .empty-cart h3 {
+  color: #ffffff !important;
+}
+
+.app.student-dark .cart-section .empty-cart p {
+  color: #cbd5e1 !important;
+}
+
+
+.app.student-dark .cart-section .cart-heading .eyebrow,
+.app.student-dark .cart-section p.eyebrow {
+  color: #fed7aa !important;
+  background: #7c2d12 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+
+/* CART TOTAL AND ITEM COUNT DARK MODE FIX */
+.app.student-dark .cart-section .cart-summary,
+.app.student-dark .cart-section .cart-summary *,
+.app.student-dark .cart-section .cart-total,
+.app.student-dark .cart-section .cart-total *,
+.app.student-dark .cart-section .quantity-controls,
+.app.student-dark .cart-section .quantity-controls *,
+.app.student-dark .cart-section .cart-item-details,
+.app.student-dark .cart-section .cart-item-details * {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.app.student-dark .cart-section .cart-total strong,
+.app.student-dark .cart-section .cart-summary strong {
+  color: #fb923c !important;
+}
+
+
+/* CART SUMMARY LABEL FIX */
+.app.student-dark .cart-section .cart-summary,
+.app.student-dark .cart-section .cart-total {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* EXACT CART LABEL FIX */
+.app.student-dark .cart-section .cart-summary > p,
+.app.student-dark .cart-section .cart-summary > p.cart-total {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+
+/* CART SUMMARY DARK BACKGROUND FIX */
+.app.student-dark .cart-section .cart-summary {
+  background: #1e293b !important;
+  border: 1px solid #475569 !important;
+}
+
+.app.student-dark .cart-section .cart-summary p,
+.app.student-dark .cart-section .cart-summary p.cart-total {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+.app.student-dark .cart-section .cart-summary strong {
+  color: #fb923c !important;
+  -webkit-text-fill-color: #fb923c !important;
+}
+
