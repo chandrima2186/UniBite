@@ -1747,3 +1747,286 @@
   }
 }
 
+
+/* =========================================
+   AVAILABLE FOODS - UI ENHANCEMENT
+========================================= */
+
+#admin-available-foods {
+  margin-top: 30px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+#admin-available-foods .admin-food-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+#admin-available-foods .admin-food-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+}
+
+#admin-available-foods .admin-food-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#admin-available-foods .admin-food-table thead {
+  background: #f5f7fb;
+}
+
+#admin-available-foods .admin-food-table th {
+  padding: 15px 18px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e9edf3;
+}
+
+#admin-available-foods .admin-food-table td {
+  padding: 15px 18px;
+  color: #475569;
+  font-size: 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+#admin-available-foods .admin-food-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+#admin-available-foods .admin-food-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+#admin-available-foods .admin-food-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#admin-available-foods .admin-food-thumbnail {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+#admin-available-foods .admin-food-no-image {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #94a3b8;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+#admin-available-foods .admin-food-name {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+#admin-available-foods .admin-availability {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#admin-available-foods .admin-availability.available {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+#admin-available-foods .admin-availability.unavailable {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+#admin-available-foods .admin-food-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#admin-available-foods .admin-food-edit,
+#admin-available-foods .admin-food-delete {
+  padding: 8px 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#admin-available-foods .admin-food-edit {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+#admin-available-foods .admin-food-edit:hover {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+#admin-available-foods .admin-food-delete {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+#admin-available-foods .admin-food-delete:hover {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+@media (max-width: 768px) {
+  #admin-available-foods {
+    padding: 16px;
+  }
+
+  #admin-available-foods .admin-food-list-heading {
+    font-size: 18px;
+  }
+
+  #admin-available-foods .admin-food-table th,
+  #admin-available-foods .admin-food-table td {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  #admin-available-foods {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  #admin-available-foods .admin-food-list-heading {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   AVAILABLE FOODS - COLORFUL THEME
+========================================= */
+
+#admin-available-foods {
+  background: linear-gradient(145deg, #ffffff, #f0f4ff);
+  border: 1px solid #c7d2fe;
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.10);
+}
+
+#admin-available-foods .admin-food-list-heading {
+  color: #4338ca;
+  padding: 14px 18px;
+  background: linear-gradient(110deg, #e0e7ff, #f3e8ff, #fce7f3);
+  border-left: 5px solid #7c3aed;
+  border-radius: 10px;
+}
+
+#admin-available-foods .admin-food-table-wrapper {
+  border: 1px solid #c7d2fe;
+  border-radius: 13px;
+}
+
+#admin-available-foods .admin-food-table thead {
+  background: linear-gradient(110deg, #4f46e5, #7c3aed, #9333ea);
+}
+
+#admin-available-foods .admin-food-table th {
+  color: #ffffff;
+  padding: 17px 18px;
+  border-bottom: none;
+}
+
+#admin-available-foods .admin-food-table td {
+  color: #334155;
+  border-bottom: 1px solid #e0e7ff;
+}
+
+#admin-available-foods .admin-food-table tbody tr:nth-child(odd) {
+  background: #f5f3ff;
+}
+
+#admin-available-foods .admin-food-table tbody tr:nth-child(even) {
+  background: #eff6ff;
+}
+
+#admin-available-foods .admin-food-table tbody tr:hover {
+  background: #ddd6fe;
+}
+
+#admin-available-foods .admin-food-thumbnail {
+  border: 3px solid #c4b5fd;
+  box-shadow: 0 3px 9px rgba(124, 58, 237, 0.15);
+}
+
+#admin-available-foods .admin-food-name {
+  color: #4338ca;
+  font-weight: 750;
+}
+
+#admin-available-foods .admin-availability.available {
+  color: #ffffff;
+  background: linear-gradient(120deg, #059669, #10b981);
+  box-shadow: 0 2px 7px rgba(16, 185, 129, 0.2);
+}
+
+#admin-available-foods .admin-availability.unavailable {
+  color: #ffffff;
+  background: linear-gradient(120deg, #e11d48, #f43f5e);
+  box-shadow: 0 2px 7px rgba(244, 63, 94, 0.2);
+}
+
+#admin-available-foods .admin-food-edit {
+  color: #ffffff;
+  background: linear-gradient(120deg, #2563eb, #4f46e5);
+  box-shadow: 0 3px 8px rgba(79, 70, 229, 0.2);
+}
+
+#admin-available-foods .admin-food-edit:hover {
+  background: linear-gradient(120deg, #1d4ed8, #6d28d9);
+  transform: translateY(-2px);
+}
+
+#admin-available-foods .admin-food-delete {
+  color: #ffffff;
+  background: linear-gradient(120deg, #e11d48, #f97316);
+  box-shadow: 0 3px 8px rgba(225, 29, 72, 0.2);
+}
+
+#admin-available-foods .admin-food-delete:hover {
+  background: linear-gradient(120deg, #be123c, #ea580c);
+  transform: translateY(-2px);
+}
+
+#admin-available-foods .admin-food-no-image {
+  background: linear-gradient(135deg, #ddd6fe, #bfdbfe);
+  color: #5b21b6;
+}
