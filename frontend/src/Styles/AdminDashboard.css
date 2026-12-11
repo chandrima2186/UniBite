@@ -2030,3 +2030,366 @@
   background: linear-gradient(135deg, #ddd6fe, #bfdbfe);
   color: #5b21b6;
 }
+
+/* ADMIN DARK MODE */
+
+.admin-theme-toggle {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-dashboard.admin-dark {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.admin-dashboard.admin-dark h1,
+.admin-dashboard.admin-dark h2,
+.admin-dashboard.admin-dark h3,
+.admin-dashboard.admin-dark p,
+.admin-dashboard.admin-dark label {
+  color: #e2e8f0;
+}
+
+.admin-dashboard.admin-dark .admin-stat-card,
+.admin-dashboard.admin-dark .admin-sales-card,
+.admin-dashboard.admin-dark .admin-sales-chart-card,
+.admin-dashboard.admin-dark .admin-sales-table-card,
+.admin-dashboard.admin-dark .admin-food-management,
+.admin-dashboard.admin-dark .admin-orders,
+.admin-dashboard.admin-dark .admin-quick-nav {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.admin-dashboard.admin-dark table,
+.admin-dashboard.admin-dark td {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.admin-dashboard.admin-dark th {
+  background: #312e81;
+  color: white;
+}
+
+.admin-dashboard.admin-dark input,
+.admin-dashboard.admin-dark select,
+.admin-dashboard.admin-dark textarea {
+  background: #0f172a;
+  color: white;
+  border-color: #475569;
+}
+
+.admin-dashboard.admin-dark .order-details-modal {
+  background: #1e293b;
+  color: white;
+}
+
+/* COMPLETE ADMIN DARK MODE FIX */
+
+.admin-dashboard.admin-dark {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark h1,
+.admin-dashboard.admin-dark h2,
+.admin-dashboard.admin-dark h3,
+.admin-dashboard.admin-dark h4,
+.admin-dashboard.admin-dark p,
+.admin-dashboard.admin-dark label,
+.admin-dashboard.admin-dark span:not(.admin-availability),
+.admin-dashboard.admin-dark strong,
+.admin-dashboard.admin-dark small,
+.admin-dashboard.admin-dark td,
+.admin-dashboard.admin-dark .admin-food-name {
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark section,
+.admin-dashboard.admin-dark .admin-stat-card,
+.admin-dashboard.admin-dark .admin-sales-card,
+.admin-dashboard.admin-dark .admin-sales-chart-card,
+.admin-dashboard.admin-dark .admin-sales-table-card,
+.admin-dashboard.admin-dark .admin-food-management,
+.admin-dashboard.admin-dark .admin-orders,
+.admin-dashboard.admin-dark .admin-quick-nav,
+.admin-dashboard.admin-dark .admin-heading,
+.admin-dashboard.admin-dark .admin-food-table-wrapper {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+
+.admin-dashboard.admin-dark table,
+.admin-dashboard.admin-dark tbody,
+.admin-dashboard.admin-dark tr,
+.admin-dashboard.admin-dark td {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+
+.admin-dashboard.admin-dark th {
+  background: #312e81 !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark input,
+.admin-dashboard.admin-dark select,
+.admin-dashboard.admin-dark textarea {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #64748b !important;
+}
+
+.admin-dashboard.admin-dark input::placeholder,
+.admin-dashboard.admin-dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.admin-dashboard.admin-dark button.admin-theme-toggle {
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark .order-details-modal {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark #admin-available-foods .admin-food-table td,
+.admin-dashboard.admin-dark #admin-available-foods .admin-food-name {
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark #admin-available-foods .admin-food-table tbody tr:nth-child(odd),
+.admin-dashboard.admin-dark #admin-available-foods .admin-food-table tbody tr:nth-child(even) {
+  background: #1e293b !important;
+}
+
+
+/* FINAL FOOD AND ORDER MANAGEMENT DARK MODE */
+
+.admin-dashboard.admin-dark .admin-food-management,
+.admin-dashboard.admin-dark .admin-orders {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark .admin-section-heading h2,
+.admin-dashboard.admin-dark .admin-section-heading p,
+.admin-dashboard.admin-dark .admin-food-form h3,
+.admin-dashboard.admin-dark .admin-food-list-heading h3 {
+  color: #f1f5f9 !important;
+}
+
+/* Food Form */
+.admin-dashboard.admin-dark .admin-food-form {
+  background: #273449 !important;
+  border-color: #475569 !important;
+}
+
+.admin-dashboard.admin-dark .admin-form-group label {
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark .admin-form-group input,
+.admin-dashboard.admin-dark .admin-form-group select,
+.admin-dashboard.admin-dark .admin-form-group textarea {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #64748b !important;
+}
+
+.admin-dashboard.admin-dark .admin-form-group input::placeholder,
+.admin-dashboard.admin-dark .admin-form-group textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.admin-dashboard.admin-dark .admin-form-group option {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-cancel {
+  background: #475569 !important;
+  color: #ffffff !important;
+}
+
+/* Food Image Preview */
+.admin-dashboard.admin-dark .food-image-preview,
+.admin-dashboard.admin-dark .food-image-preview p {
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark .food-image-preview img {
+  border-color: #64748b !important;
+}
+
+/* Food Filters */
+.admin-dashboard.admin-dark .admin-food-filters,
+.admin-dashboard.admin-dark .admin-order-filters {
+  background: #273449 !important;
+  border-color: #475569 !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-filter-count,
+.admin-dashboard.admin-dark .admin-order-filter-count {
+  color: #cbd5e1 !important;
+}
+
+/* Food Table */
+.admin-dashboard.admin-dark .admin-food-table-wrapper,
+.admin-dashboard.admin-dark .admin-table-wrapper {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-table,
+.admin-dashboard.admin-dark .admin-table {
+  background: #1e293b !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-table tbody tr,
+.admin-dashboard.admin-dark .admin-table tbody tr {
+  background: #1e293b !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-table td,
+.admin-dashboard.admin-dark .admin-table td {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-table th,
+.admin-dashboard.admin-dark .admin-table th {
+  background: #312e81 !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-name strong,
+.admin-dashboard.admin-dark .admin-food-name small {
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark .admin-food-loading,
+.admin-dashboard.admin-dark .admin-food-empty {
+  color: #cbd5e1 !important;
+}
+
+/* Order Status Dropdown */
+.admin-dashboard.admin-dark .admin-table select {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #64748b !important;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.admin-dashboard.admin-dark .admin-table select option {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+/* Order Status Badges */
+.admin-dashboard.admin-dark .order-status {
+  color: #ffffff !important;
+}
+
+/* Order Details Popup */
+.admin-dashboard.admin-dark .order-details-overlay {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.admin-dashboard.admin-dark .order-details-modal {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #475569 !important;
+}
+
+.admin-dashboard.admin-dark .order-details-modal h2,
+.admin-dashboard.admin-dark .order-details-modal h3,
+.admin-dashboard.admin-dark .order-details-modal p,
+.admin-dashboard.admin-dark .order-details-modal span,
+.admin-dashboard.admin-dark .order-details-modal strong,
+.admin-dashboard.admin-dark .order-details-modal label {
+  color: #e2e8f0 !important;
+}
+
+.admin-dashboard.admin-dark .order-details-header,
+.admin-dashboard.admin-dark .order-details-section,
+.admin-dashboard.admin-dark .order-details-grid,
+.admin-dashboard.admin-dark .order-details-item {
+  background: #273449 !important;
+  color: #e2e8f0 !important;
+  border-color: #475569 !important;
+}
+
+.admin-dashboard.admin-dark .order-details-close {
+  color: #ffffff !important;
+}
+
+/* Empty Order Message */
+.admin-dashboard.admin-dark .admin-orders > p {
+  color: #cbd5e1 !important;
+}
+
+
+/* VISIBILITY FIX: AVAILABLE FOODS AND ORDER STATUS */
+
+.admin-dashboard.admin-dark #admin-available-foods,
+.admin-dashboard.admin-dark #admin-available-foods h3,
+.admin-dashboard.admin-dark .admin-food-list-heading,
+.admin-dashboard.admin-dark .admin-food-list-heading h3 {
+  color: #ffffff !important;
+  background: #1e293b !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Order Status Text */
+.admin-dashboard.admin-dark .admin-table .order-status,
+.admin-dashboard.admin-dark .admin-orders .order-status {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-weight: 700 !important;
+}
+
+/* Individual Status Colors */
+.admin-dashboard.admin-dark .order-status.pending {
+  background: #92400e !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark .order-status.preparing {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark .order-status.ready {
+  background: #6d28d9 !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark .order-status.completed {
+  background: #047857 !important;
+  color: #ffffff !important;
+}
+
+.admin-dashboard.admin-dark .order-status.cancelled {
+  background: #be123c !important;
+  color: #ffffff !important;
+}
+

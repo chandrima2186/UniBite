@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from "react";
 import "../Styles/AdminDashboard.css";
 
@@ -17,6 +17,14 @@ const foodCategories = ["Fast Food", "Snacks", "Main Course", "Drinks"];
 
 function AdminDashboard({ currentUser, token }) {
   const [dashboard, setDashboard] = useState(null);
+
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    return localStorage.getItem("unibite-admin-theme") === "dark";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("unibite-admin-theme", isDarkMode ? "dark" : "light");
+  }, [isDarkMode]);
   const [orders, setOrders] = useState([]);
   const [foods, setFoods] = useState([]);
 
@@ -432,7 +440,7 @@ function AdminDashboard({ currentUser, token }) {
     { title: "Cancelled Orders", value: dashboard.cancelledOrders },
     {
       title: "Total Sales",
-      value: `৳${Number(dashboard.totalSales).toFixed(2)}`,
+      value: `à§³${Number(dashboard.totalSales).toFixed(2)}`,
     },
   ];
 
@@ -501,7 +509,7 @@ function AdminDashboard({ currentUser, token }) {
                 </td>
 
                 <td>{food.category || "Other"}</td>
-                <td>৳{Number(food.price).toFixed(2)}</td>
+                <td>à§³{Number(food.price).toFixed(2)}</td>
 
                 <td>
                   <button
@@ -545,7 +553,7 @@ function AdminDashboard({ currentUser, token }) {
   };
 
   return (
-    <main className="admin-dashboard">
+    <main className={`admin-dashboard ${isDarkMode ? "admin-dark" : "admin-light"}`}>
       <style>{`
         html {
           scroll-behavior: smooth;
@@ -612,6 +620,14 @@ function AdminDashboard({ currentUser, token }) {
           <h1>Welcome, {currentUser.name}!</h1>
           <p>Manage your canteen orders and food menu.</p>
         </div>
+        <button
+          type="button"
+          className="admin-theme-toggle"
+          onClick={() => setIsDarkMode(prev => !prev)}
+        >
+          {isDarkMode ? "☀️" : "🌙"}
+        </button>
+
 
         <button
           onClick={() => {
@@ -703,7 +719,7 @@ function AdminDashboard({ currentUser, token }) {
               <div className="admin-sales-card">
                 <p>Total Sales</p>
                 <h3>
-                  ৳{Number(salesReport?.totalSales || 0).toFixed(2)}
+                  à§³{Number(salesReport?.totalSales || 0).toFixed(2)}
                 </h3>
                 <span>From completed orders</span>
               </div>
@@ -744,12 +760,12 @@ function AdminDashboard({ currentUser, token }) {
                           className="admin-sales-bar-group"
                           key={`${item.saleDate}-${index}`}
                         >
-                          <strong>৳{amount.toFixed(0)}</strong>
+                          <strong>à§³{amount.toFixed(0)}</strong>
                           <div className="admin-sales-bar-area">
                             <div
                               className="admin-sales-bar"
                               style={{ height: `${barHeight}%` }}
-                              title={`৳${amount.toFixed(2)}`}
+                              title={`à§³${amount.toFixed(2)}`}
                             />
                           </div>
                           <span>{formatDate(item.saleDate)}</span>
@@ -784,7 +800,7 @@ function AdminDashboard({ currentUser, token }) {
                           <td>{formatDate(item.saleDate)}</td>
                           <td>{Number(item.totalOrders)}</td>
                           <td>
-                            ৳{Number(item.totalSales).toFixed(2)}
+                            à§³{Number(item.totalSales).toFixed(2)}
                           </td>
                         </tr>
                       ))}
@@ -836,7 +852,7 @@ function AdminDashboard({ currentUser, token }) {
             </div>
 
             <div className="admin-form-group">
-              <label htmlFor="food-price">Price (৳) *</label>
+              <label htmlFor="food-price">Price (à§³) *</label>
               <input
                 id="food-price"
                 name="price"
@@ -1085,7 +1101,7 @@ function AdminDashboard({ currentUser, token }) {
                     <td>{order.customer_name}</td>
                     <td>{order.role}</td>
                     <td>{order.totalItems}</td>
-                    <td>৳{Number(order.total_price).toFixed(2)}</td>
+                    <td>à§³{Number(order.total_price).toFixed(2)}</td>
                     <td>
                       <span className={`order-status ${order.status}`}>
                         {order.status}
@@ -1143,7 +1159,7 @@ function AdminDashboard({ currentUser, token }) {
                 className="order-details-close"
                 onClick={closeOrderDetails}
               >
-                ×
+                Ã—
               </button>
             </div>
 
@@ -1230,7 +1246,7 @@ function AdminDashboard({ currentUser, token }) {
                           key={`${item.food_id}-${index}`}
                         >
                           <div className="order-details-food-icon">
-                            {item.emoji || "🍽️"}
+                            {item.emoji || "ðŸ½ï¸"}
                           </div>
 
                           <div className="order-details-food-info">
@@ -1238,12 +1254,12 @@ function AdminDashboard({ currentUser, token }) {
                               {item.food_name || "Food unavailable"}
                             </strong>
                             <span>
-                              ৳{Number(item.price).toFixed(2)} × {item.quantity}
+                              à§³{Number(item.price).toFixed(2)} Ã— {item.quantity}
                             </span>
                           </div>
 
                           <strong>
-                            ৳{Number(item.subtotal).toFixed(2)}
+                            à§³{Number(item.subtotal).toFixed(2)}
                           </strong>
                         </div>
                       ))}
@@ -1254,7 +1270,7 @@ function AdminDashboard({ currentUser, token }) {
                 <div className="order-details-total">
                   <span>Total Price</span>
                   <strong>
-                    ৳{Number(orderDetails.order.total_price).toFixed(2)}
+                    à§³{Number(orderDetails.order.total_price).toFixed(2)}
                   </strong>
                 </div>
               </>
@@ -1267,3 +1283,7 @@ function AdminDashboard({ currentUser, token }) {
 }
 
 export default AdminDashboard;
+
+
+
+
