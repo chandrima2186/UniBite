@@ -1,7 +1,6 @@
-
 .menu-section {
   padding: 85px 7%;
-  background: linear-gradient(180deg, #fffaf5 0%, #fff 100%);
+  background: linear-gradient(135deg, #fff1e6, #fce7f3, #eff6ff);
   min-height: 100vh;
 }
 
@@ -12,7 +11,7 @@
 
 .menu-subtitle {
   display: inline-block;
-  color: #ed7433;
+  color: #db2777;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -21,7 +20,7 @@
 
 .menu-heading h2 {
   font-size: clamp(30px, 4vw, 44px);
-  color: #252525;
+  color: #312e81;
   font-weight: 800;
   margin-bottom: 12px;
   letter-spacing: -1px;
@@ -32,13 +31,13 @@
   display: block;
   width: 65px;
   height: 4px;
-  background: #f07835;
+  background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6);
   border-radius: 10px;
   margin: 15px auto 0;
 }
 
 .menu-heading p {
-  color: #777;
+  color: #64748b;
   font-size: 16px;
   margin-top: 15px;
 }
@@ -53,28 +52,28 @@
 .menu-search input {
   width: 100%;
   padding: 16px 20px 16px 48px;
-  border: 1px solid #eee0d4;
+  border: 1px solid #fbcfe8;
   border-radius: 14px;
   outline: none;
   font-size: 15px;
   box-sizing: border-box;
   background: white;
-  box-shadow: 0 5px 20px rgba(80, 45, 20, 0.04);
+  box-shadow: 0 5px 20px rgba(190, 24, 93, 0.07);
   transition: all 0.3s ease;
 }
 
 .menu-search::before {
-  content: "⌕";
+  content: "?";
   position: absolute;
   left: 18px;
   top: 7px;
   font-size: 29px;
-  color: #e87535;
+  color: #ec4899;
 }
 
 .menu-search input:focus {
-  border-color: #f07835;
-  box-shadow: 0 6px 22px rgba(240, 120, 53, 0.15);
+  border-color: #ec4899;
+  box-shadow: 0 6px 22px rgba(236, 72, 153, 0.18);
 }
 
 /* Category Buttons */
@@ -88,10 +87,10 @@
 
 .category-btn {
   padding: 11px 23px;
-  border: 1px solid #f0d9c9;
+  border: 1px solid #f9a8d4;
   border-radius: 30px;
   background: white;
-  color: #555;
+  color: #7e22ce;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -100,16 +99,16 @@
 
 .category-btn:hover,
 .category-btn.active {
-  background: #ed7433;
-  border-color: #ed7433;
+  background: linear-gradient(90deg, #f97316, #ec4899);
+  border-color: transparent;
   color: white;
-  box-shadow: 0 5px 15px rgba(237, 116, 51, 0.22);
+  box-shadow: 0 5px 15px rgba(236, 72, 153, 0.25);
   transform: translateY(-2px);
 }
 
 .category-btn:focus-visible,
 .add-to-cart-btn:focus-visible {
-  outline: 3px solid rgba(237, 116, 51, 0.35);
+  outline: 3px solid rgba(236, 72, 153, 0.35);
   outline-offset: 3px;
 }
 
@@ -122,26 +121,40 @@
   margin: auto;
 }
 
-/* Food Card */
+/* Food Cards */
 .food-card {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 20px;
-  background: white;
+  background: linear-gradient(135deg, #fff7ed, #ffffff);
   padding: 16px;
-  border: 1px solid #f2e9e2;
+  border: 1px solid #fed7aa;
   border-radius: 20px;
-  box-shadow: 0 6px 22px rgba(50, 30, 15, 0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  box-shadow: 0 6px 22px rgba(124, 45, 18, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   overflow: hidden;
+}
+
+.food-card:nth-child(4n + 2) {
+  background: linear-gradient(135deg, #fce7f3, #ffffff);
+  border-color: #f9a8d4;
+}
+
+.food-card:nth-child(4n + 3) {
+  background: linear-gradient(135deg, #ede9fe, #ffffff);
+  border-color: #c4b5fd;
+}
+
+.food-card:nth-child(4n + 4) {
+  background: linear-gradient(135deg, #dbeafe, #ffffff);
+  border-color: #93c5fd;
 }
 
 .food-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 35px rgba(50, 30, 15, 0.12);
-  border-color: #f5c8ac;
+  box-shadow: 0 16px 35px rgba(88, 28, 135, 0.14);
+  border-color: #c084fc;
 }
 
 /* Food Image */
@@ -151,7 +164,7 @@
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 15px;
-  background: #f5eee8;
+  background: #fce7f3;
 }
 
 .food-photo {
@@ -185,20 +198,20 @@
 
 .food-info h3 {
   font-size: 19px;
-  color: #292929;
+  color: #312e81;
   margin: 0 0 8px;
   font-weight: 700;
   transition: color 0.3s ease;
 }
 
 .food-card:hover .food-info h3 {
-  color: #e87535;
+  color: #db2777;
 }
 
 .food-category {
   display: inline-block;
-  color: #e87535;
-  background: #fff1e8;
+  color: #9d174d;
+  background: #fce7f3;
   font-size: 11px;
   font-weight: 700;
   padding: 5px 10px;
@@ -215,14 +228,14 @@
 }
 
 .food-price {
-  color: #e87535;
+  color: #ea580c;
   font-size: 21px;
   font-weight: 800;
 }
 
 /* Add to Cart Button */
 .add-to-cart-btn {
-  background: #ed7433;
+  background: linear-gradient(90deg, #f97316, #ec4899);
   color: white;
   border: none;
   padding: 11px 17px;
@@ -242,9 +255,9 @@
 }
 
 .add-to-cart-btn:hover {
-  background: #cf5c20;
+  background: linear-gradient(90deg, #ea580c, #be185d);
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(237, 116, 51, 0.28);
+  box-shadow: 0 6px 15px rgba(236, 72, 153, 0.3);
 }
 
 .add-to-cart-btn:active {
@@ -255,12 +268,12 @@
 .no-food-message {
   grid-column: 1 / -1;
   text-align: center;
-  color: #777;
+  color: #64748b;
   font-size: 17px;
   padding: 40px;
   background: white;
   border-radius: 15px;
-  border: 1px solid #f2e9e2;
+  border: 1px solid #f9a8d4;
 }
 
 /* Tablet */
@@ -342,4 +355,186 @@
   .menu-search input {
     transition: none;
   }
+}
+
+/* Match Food Menu colors with About section */
+.menu-section {
+  background: linear-gradient(135deg, #fff1e6, #fce7f3, #e0f2fe);
+}
+
+.menu-subtitle {
+  color: #ea580c;
+}
+
+.menu-heading h2 {
+  color: #312e81;
+}
+
+.menu-heading h2::after {
+  background: linear-gradient(90deg, #f97316, #ec4899, #60a5fa);
+}
+
+.menu-search input {
+  border-color: #fbcfe8;
+}
+
+.menu-search::before {
+  color: #ec4899;
+}
+
+.menu-search input:focus {
+  border-color: #ec4899;
+}
+
+.category-btn {
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: linear-gradient(90deg, #f97316, #ec4899);
+  border-color: transparent;
+}
+
+.food-card {
+  background: linear-gradient(145deg, #ffedd5, #ffffff);
+  border-color: #fb923c;
+}
+
+.food-card:nth-child(4n + 2) {
+  background: linear-gradient(145deg, #fce7f3, #ffffff);
+  border-color: #f472b6;
+}
+
+.food-card:nth-child(4n + 3) {
+  background: linear-gradient(145deg, #dbeafe, #ffffff);
+  border-color: #60a5fa;
+}
+
+.food-card:nth-child(4n + 4) {
+  background: linear-gradient(145deg, #ffedd5, #ffffff);
+  border-color: #fb923c;
+}
+
+.food-card:hover {
+  border-color: #ec4899;
+}
+
+.food-info h3 {
+  color: #312e81;
+}
+
+.food-card:hover .food-info h3 {
+  color: #ea580c;
+}
+
+.food-category {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.food-price {
+  color: #ea580c;
+}
+
+.add-to-cart-btn {
+  background: linear-gradient(90deg, #f97316, #ec4899);
+}
+
+.add-to-cart-btn:hover {
+  background: linear-gradient(90deg, #ea580c, #db2777);
+}
+
+/* Home-matching Orange and Charcoal Theme */
+.menu-section {
+  background:
+    radial-gradient(circle at 85% 20%, #ffedd5 0, transparent 32%),
+    linear-gradient(120deg, #fffaf5, #fff1e5);
+}
+
+.menu-subtitle {
+  color: #ea580c;
+}
+
+.menu-heading h2 {
+  color: #172033;
+}
+
+.menu-heading h2::after {
+  background: #f97316;
+}
+
+.menu-heading p {
+  color: #64748b;
+}
+
+.menu-search input {
+  border-color: #fed7aa;
+  box-shadow: 0 5px 20px rgba(80, 45, 20, 0.05);
+}
+
+.menu-search::before {
+  color: #f97316;
+}
+
+.menu-search input:focus {
+  border-color: #f97316;
+  box-shadow: 0 6px 22px rgba(249, 115, 22, 0.15);
+}
+
+.category-btn {
+  border-color: #fed7aa;
+  color: #172033;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: #f97316;
+  border-color: #f97316;
+  box-shadow: 0 5px 15px rgba(249, 115, 22, 0.22);
+}
+
+.food-card,
+.food-card:nth-child(4n + 2),
+.food-card:nth-child(4n + 3),
+.food-card:nth-child(4n + 4) {
+  background: linear-gradient(145deg, #fff1e5, #ffffff);
+  border-color: #fed7aa;
+  box-shadow: 0 6px 22px rgba(50, 30, 15, 0.06);
+}
+
+.food-card:hover {
+  border-color: #f97316;
+  box-shadow: 0 16px 35px rgba(50, 30, 15, 0.12);
+}
+
+.food-info h3 {
+  color: #172033;
+}
+
+.food-card:hover .food-info h3 {
+  color: #ea580c;
+}
+
+.food-category {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.food-price {
+  color: #ea580c;
+}
+
+.add-to-cart-btn {
+  background: #f97316;
+}
+
+.add-to-cart-btn:hover {
+  background: #ea580c;
+  box-shadow: 0 6px 15px rgba(249, 115, 22, 0.28);
+}
+
+.no-food-message {
+  border-color: #fed7aa;
 }

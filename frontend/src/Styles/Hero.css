@@ -104,19 +104,41 @@
   align-items: center;
 }
 
+/* Circular Burger + Pizza Image */
 .food-circle {
+  position: relative;
   width: clamp(220px, 27vw, 330px);
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, #fed7aa, #fdba74);
-  border: 12px solid rgba(255, 255, 255, 0.65);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border: 12px solid rgba(255, 255, 255, 0.8);
   border-radius: 50%;
-  font-size: clamp(110px, 14vw, 175px);
-  box-shadow: 0 25px 60px rgba(249, 115, 22, 0.17);
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #fed7aa;
+  box-shadow: 0 25px 60px rgba(249, 115, 22, 0.2);
 }
 
+.food-circle .food-half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.food-circle .burger-half {
+  left: 0;
+  object-position: center;
+}
+
+.food-circle .pizza-half {
+  right: 0;
+  object-position: center;
+}
+
+/* Floating Food Icons */
 .floating-food {
   position: absolute;
   display: flex;
@@ -128,6 +150,7 @@
   background: white;
   font-size: 43px;
   box-shadow: 0 12px 35px rgba(30, 41, 59, 0.13);
+  z-index: 2;
 }
 
 .floating-food.pizza {
@@ -140,6 +163,7 @@
   left: 3%;
 }
 
+/* Delivery Card */
 .delivery-card {
   position: absolute;
   right: -2%;
@@ -151,6 +175,7 @@
   background: #ffffff;
   border-radius: 17px;
   box-shadow: 0 12px 35px rgba(30, 41, 59, 0.12);
+  z-index: 3;
 }
 
 .delivery-card > span {
@@ -168,6 +193,19 @@
   font-size: 12px;
 }
 
+.hero-greeting {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(249, 115, 22, 0.15);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #172033;
+}
+
+/* Tablet */
 @media (max-width: 800px) {
   .hero {
     grid-template-columns: 1fr;
@@ -188,6 +226,7 @@
   }
 }
 
+/* Mobile */
 @media (max-width: 450px) {
   .hero {
     padding: 45px 5%;
@@ -206,6 +245,10 @@
     min-height: 280px;
   }
 
+  .food-circle {
+    width: 230px;
+  }
+
   .floating-food {
     width: 58px;
     height: 58px;
@@ -216,16 +259,4 @@
     padding: 10px 12px;
     bottom: 0;
   }
-}
-
-.hero-greeting {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-  color: inherit;
 }

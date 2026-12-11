@@ -32,12 +32,10 @@ function Hero() {
             <strong>Fresh</strong>
             <span>Every Day</span>
           </div>
-
           <div>
             <strong>Easy</strong>
             <span>Online Ordering</span>
           </div>
-
           <div>
             <strong>Smart</strong>
             <span>Order Tracking</span>
@@ -46,7 +44,20 @@ function Hero() {
       </div>
 
       <div className="hero-visual">
-        <div className="food-circle">🍔</div>
+        <div className="food-circle">
+          <img
+            className="food-half burger-half"
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=90"
+            alt="Delicious chicken burger"
+          />
+
+          <img
+            className="food-half pizza-half"
+            src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=90"
+            alt="Delicious pizza"
+          />
+        </div>
+
         <div className="floating-food pizza">🍕</div>
         <div className="floating-food fries">🍟</div>
 
