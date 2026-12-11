@@ -217,3 +217,15 @@
     bottom: 0;
   }
 }
+
+.hero-greeting {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+}

@@ -5,6 +5,8 @@ function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-content">
+        <p className="hero-greeting">Hey there, food lover! 👋</p>
+
         <p className="eyebrow">WELCOME TO UNIBITE</p>
 
         <h1>
