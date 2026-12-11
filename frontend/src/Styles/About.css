@@ -1,13 +1,16 @@
-
 .about-section {
   padding: 80px 8%;
   text-align: center;
-  background: #fffaf5;
+  background: linear-gradient(135deg, #fff1e6, #fce7f3, #e0f2fe);
 }
 
 .about-eyebrow {
+  display: inline-block;
   margin-bottom: 12px;
-  color: #f97316;
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #f97316, #ec4899);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -15,14 +18,14 @@
 
 .about-section h2 {
   margin-bottom: 18px;
-  color: #1f2937;
+  color: #312e81;
   font-size: clamp(28px, 4vw, 42px);
 }
 
 .about-description {
   max-width: 650px;
   margin: 0 auto;
-  color: #6b7280;
+  color: #475569;
   font-size: 16px;
   line-height: 1.8;
 }
@@ -35,31 +38,47 @@
 }
 
 .about-feature {
-  padding: 28px 20px;
-  border: 1px solid #ffedd5;
-  border-radius: 16px;
-  background: #ffffff;
+  padding: 30px 20px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  box-shadow: 0 10px 25px rgba(30, 41, 59, 0.10);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.about-feature:nth-child(1) {
+  background: linear-gradient(145deg, #ffedd5, #fed7aa);
+  border-color: #fb923c;
+}
+
+.about-feature:nth-child(2) {
+  background: linear-gradient(145deg, #fce7f3, #fbcfe8);
+  border-color: #f472b6;
+}
+
+.about-feature:nth-child(3) {
+  background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+  border-color: #60a5fa;
+}
+
 .about-feature:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.1);
+  transform: translateY(-8px);
+  box-shadow: 0 16px 30px rgba(30, 41, 59, 0.18);
 }
 
 .about-feature span {
-  font-size: 34px;
+  display: inline-block;
+  font-size: 42px;
 }
 
 .about-feature h3 {
   margin: 15px 0 10px;
-  color: #1f2937;
-  font-size: 19px;
+  color: #1e1b4b;
+  font-size: 20px;
 }
 
 .about-feature p {
   margin: 0;
-  color: #6b7280;
+  color: #334155;
   font-size: 14px;
   line-height: 1.7;
 }
