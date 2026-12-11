@@ -176,15 +176,17 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
         <div className="checkout-card checkout-success">
           <div className="success-icon">✓</div>
 
-          <p className="checkout-eyebrow">UniBite</p>
+          <p className="checkout-eyebrow">UNIBITE</p>
           <h2>Order Confirmation</h2>
 
-          <p>
+          <p className="success-message">
             Thank you, {formData.name}! Your order has
             been saved successfully.
           </p>
 
           <div className="confirmation-details">
+            <h3>Order Details</h3>
+
             <p><strong>Order ID:</strong> {orderNumber}</p>
             <p><strong>Role:</strong> {formData.role}</p>
             <p><strong>Phone:</strong> {formData.phone}</p>
@@ -201,109 +203,55 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
               <strong>Pickup time:</strong> {formData.pickupTime}
             </p>
 
-            <p>
+            <p className="confirmation-total">
               <strong>Total:</strong> ৳{confirmedTotal.toFixed(2)}
             </p>
           </div>
 
-          {/* LIVE ORDER TRACKING */}
-          <div
-            style={{
-              marginTop: "25px",
-              padding: "24px",
-              borderRadius: "14px",
-              background: "#eaf3ff",
-              border: "2px solid #bfdbfe",
-              textAlign: "center",
-              color: "#172554",
-            }}
-          >
-            <h3
-              style={{
-                color: "#1e3a8a",
-                fontSize: "22px",
-                fontWeight: "700",
-                marginBottom: "18px",
-              }}
-            >
-              Live Order Tracking
-            </h3>
+          <div className="tracking-card">
+            <div className="tracking-heading">
+              <span className="tracking-icon">↗</span>
+              <div>
+                <h3>Live Order Tracking</h3>
+                <p>Stay updated on your food preparation.</p>
+              </div>
+            </div>
 
-            <p
-              style={{
-                color: "#1f2937",
-                fontSize: "15px",
-                fontWeight: "600",
-                marginBottom: "10px",
-              }}
-            >
-              Current Status:
-            </p>
+            <p className="tracking-label">CURRENT STATUS</p>
 
-            <h3
-              style={{
-                color:
-                  orderStatus === "cancelled"
-                    ? "#b91c1c"
-                    : orderStatus === "ready" ||
-                      orderStatus === "completed"
-                    ? "#166534"
-                    : orderStatus === "preparing"
-                    ? "#92400e"
-                    : "#1d4ed8",
-                background: "#ffffff",
-                display: "inline-block",
-                padding: "12px 22px",
-                borderRadius: "10px",
-                fontSize: "20px",
-                fontWeight: "800",
-                marginBottom: "14px",
-              }}
-            >
+            <span className={`tracking-status status-${orderStatus}`}>
+              <span className="status-dot"></span>
               {getStatusLabel(orderStatus)}
-            </h3>
+            </span>
 
             {orderStatus !== "completed" &&
               orderStatus !== "cancelled" && (
-                <p
-                  style={{
-                    color: "#374151",
-                    fontSize: "13px",
-                    fontWeight: "500",
-                    marginTop: "5px",
-                  }}
-                >
+                <p className="tracking-hint">
+                  <span className="tracking-pulse"></span>
                   Status automatically updates every 5 seconds.
                 </p>
               )}
 
             {orderStatus === "completed" && (
-              <p style={{ color: "#166534", fontWeight: "600" }}>
+              <p className="tracking-success">
                 Your order has been completed. Thank you!
               </p>
             )}
 
             {orderStatus === "cancelled" && (
-              <p style={{ color: "#b91c1c", fontWeight: "600" }}>
+              <p className="tracking-cancelled">
                 Your order has been cancelled.
               </p>
             )}
 
             {trackingError && (
-              <p
-                role="alert"
-                style={{
-                  color: "#b91c1c",
-                  fontWeight: "600",
-                  marginTop: "12px",
-                }}
-              >
+              <p className="tracking-error" role="alert">
                 Tracking update failed: {trackingError}
               </p>
             )}
           </div>
 
-          <p className="checkout-note">
+          <p className="checkout-note confirmation-note">
             Your order has been saved to the UniBite database.
           </p>
 
@@ -312,7 +260,7 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
             className="checkout-primary-button"
             onClick={onOrderComplete}
           >
-            Back to Menu
+            Back to Menu <span>→</span>
           </button>
         </div>
       </section>
@@ -322,9 +270,11 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
   return (
     <section className="checkout-section" id="checkout">
       <div className="checkout-heading">
-        <p className="checkout-eyebrow">UniBite</p>
+        <p className="checkout-eyebrow">UNIBITE · CHECKOUT</p>
         <h2>Complete Your Order</h2>
-        <p>Enter your details to prepare your canteen order.</p>
+        <p>
+          Just a few details before your favorite food is ready.
+        </p>
       </div>
 
       <div className="checkout-layout">
@@ -332,7 +282,13 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
           className="checkout-card checkout-form"
           onSubmit={handleSubmit}
         >
-          <h3>Your Information</h3>
+          <div className="checkout-card-heading">
+            <span className="checkout-heading-icon">01</span>
+            <div>
+              <h3>Your Information</h3>
+              <p>Tell us a little about yourself.</p>
+            </div>
+          </div>
 
           <div className="checkout-field">
             <label htmlFor="role">I am a *</label>
@@ -395,7 +351,15 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
             />
           </div>
 
-          <h3 className="checkout-subheading">Campus Location</h3>
+          <div className="checkout-section-divider"></div>
+
+          <div className="checkout-card-heading">
+            <span className="checkout-heading-icon">02</span>
+            <div>
+              <h3>Campus Location</h3>
+              <p>Where should we find you?</p>
+            </div>
+          </div>
 
           <div className="checkout-field">
             <label htmlFor="location">Where are you currently? *</label>
@@ -456,10 +420,8 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
           </div>
 
           {errorMessage && (
-            <p
-              role="alert"
-              style={{ color: "#ef4444", marginBottom: "16px" }}
-            >
+            <p className="checkout-error" role="alert">
+              <span>!</span>
               {errorMessage}
             </p>
           )}
@@ -472,14 +434,21 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
             {isSubmitting
               ? "Placing Order..."
               : `Place Order · ৳${totalPrice}`}
+            {!isSubmitting && <span>→</span>}
           </button>
         </form>
 
         <aside className="checkout-card order-summary-card">
-          <h3>Order Summary</h3>
+          <div className="checkout-card-heading">
+            <span className="checkout-heading-icon">03</span>
+            <div>
+              <h3>Order Summary</h3>
+              <p>Here's what you're getting.</p>
+            </div>
+          </div>
 
           {cartItems.length === 0 ? (
-            <p>Your cart is empty.</p>
+            <p className="checkout-empty">Your cart is empty.</p>
           ) : (
             <div className="checkout-order-items">
               {cartItems.map((item) => (
@@ -493,11 +462,15 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
                     <small>৳{item.price} × {item.quantity}</small>
                   </div>
 
-                  <strong>৳{item.price * item.quantity}</strong>
+                  <strong className="checkout-item-price">
+                    ৳{item.price * item.quantity}
+                  </strong>
                 </div>
               ))}
             </div>
           )}
+
+          <div className="checkout-summary-divider"></div>
 
           <div className="checkout-price-row">
             <span>Total Items</span>
@@ -509,10 +482,13 @@ function Checkout({ cartItems, token, onBack, onOrderComplete }) {
             <strong>৳{totalPrice}</strong>
           </div>
 
-          <p className="checkout-note">
-            Please review your food items and quantities
-            before placing your order.
-          </p>
+          <div className="checkout-summary-tip">
+            <span>✓</span>
+            <p>
+              Please review your food items and quantities
+              before placing your order.
+            </p>
+          </div>
         </aside>
       </div>
 
