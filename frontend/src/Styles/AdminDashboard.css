@@ -1401,3 +1401,349 @@
     transition: none;
   }
 }
+
+/* =====================================
+   PREMIUM FOOD MANAGEMENT DESIGN
+===================================== */
+
+.admin-food-management {
+  margin-top: 30px;
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #edf0f5;
+  border-radius: 20px;
+  box-shadow: 0 5px 22px rgba(15, 23, 42, 0.05);
+}
+
+.admin-food-management h2 {
+  color: #1e293b;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+/* Add / Edit Food Form */
+
+.admin-food-form {
+  padding: 25px;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, #fff7ed, #ffffff);
+  border: 1px solid #fed7aa;
+  border-radius: 17px;
+}
+
+.admin-food-form h3 {
+  color: #9a3412;
+  font-size: 19px;
+  font-weight: 750;
+  margin-bottom: 20px;
+}
+
+.admin-food-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-form-group label {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.admin-form-full {
+  grid-column: 1 / -1;
+}
+
+.admin-food-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-food-submit,
+.admin-food-cancel {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-food-submit {
+  color: #ffffff;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+}
+
+.admin-food-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(234, 88, 12, 0.28);
+}
+
+.admin-food-cancel {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.admin-food-cancel:hover {
+  background: #cbd5e1;
+}
+
+/* Image Preview */
+
+.food-image-preview {
+  display: block;
+  width: 130px;
+  max-width: 100%;
+  height: 100px;
+  margin-top: 10px;
+  object-fit: cover;
+  border: 2px solid #fed7aa;
+  border-radius: 12px;
+}
+
+/* Search and Filters */
+
+.admin-food-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+  padding: 17px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.admin-food-filters input,
+.admin-food-filters select {
+  min-width: 180px;
+  padding: 11px 14px;
+  background: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  outline: none;
+  color: #334155;
+}
+
+.admin-food-filters input:focus,
+.admin-food-filters select:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.10);
+}
+
+.admin-food-filter-count {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-food-list-heading {
+  color: #1e293b;
+  font-size: 19px;
+  font-weight: 750;
+  margin: 25px 0 16px;
+}
+
+/* Food Table */
+
+.admin-food-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e9edf5;
+  border-radius: 14px;
+}
+
+.admin-food-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.admin-food-table th {
+  padding: 16px;
+  color: #475569;
+  background: #f8fafc;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-food-table td {
+  padding: 14px 16px;
+  color: #334155;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.admin-food-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.admin-food-table tbody tr:hover {
+  background: #fff7ed;
+}
+
+.admin-food-name {
+  color: #1e293b;
+  font-weight: 750;
+}
+
+.admin-food-thumbnail,
+.admin-food-no-image {
+  width: 58px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.admin-food-thumbnail {
+  border: 1px solid #e2e8f0;
+}
+
+.admin-food-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Availability Badges */
+
+.admin-availability {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-availability.available {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.admin-availability.unavailable {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* Edit and Delete Buttons */
+
+.admin-food-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-food-edit,
+.admin-food-delete {
+  padding: 8px 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-food-edit {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.admin-food-edit:hover {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.admin-food-delete {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.admin-food-delete:hover {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .admin-food-management {
+    padding: 17px;
+  }
+
+  .admin-food-form {
+    padding: 17px;
+  }
+
+  .admin-food-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-full {
+    grid-column: auto;
+  }
+
+  .admin-food-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-food-filters input,
+  .admin-food-filters select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-food-submit,
+  .admin-food-cancel,
+  .admin-food-table tbody tr,
+  .admin-food-edit,
+  .admin-food-delete {
+    transition: none;
+  }
+}
+
